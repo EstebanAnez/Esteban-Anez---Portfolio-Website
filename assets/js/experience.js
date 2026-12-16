@@ -19,15 +19,15 @@ var experienceData = {
       start: 'January 2026',
       end: 'May 2026',
       description:
-        'Analyst in a student-managed investment program responsible for research and recommendations on a real public equity portfolio of approximately $572,000.',
+        'Analyst in a student managed investment program responsible for research and recommendations on a real public equity portfolio of approximately $572,000.',
       responsibilities: [
         'Built discounted cash flow and adjusted present value models for portfolio holdings and candidates',
         'Reconciled model drivers to Bloomberg Terminal actuals',
         'Presented buy and sell recommendations and defended assumptions in group review'
       ],
       accomplishments: [
-        'Completed a multi-version DCF for Cheniere Energy built on Bloomberg actuals',
-        'Co-delivered the final group pitch recommending the sale of Pool Corp and a new position in Micron Technology'
+        'Completed a multiversion DCF for Cheniere Energy built on Bloomberg actuals',
+        'Jointly delivered the final group pitch recommending the sale of Pool Corp and a new position in Micron Technology'
       ],
       tools: ['Bloomberg Terminal', 'Excel', 'Financial modeling'],
       skills: ['Equity valuation', 'Investment analysis', 'Presentation'],
@@ -40,10 +40,10 @@ var experienceData = {
       start: 'August 2025',
       end: 'May 2026',
       description:
-        'Sourced and evaluated early-stage startups for a university venture fund, delivering analysis that shaped investment decisions.',
+        'Sourced and evaluated early stage startups for a university venture fund, delivering analysis that shaped investment decisions.',
       responsibilities: [
-        'Sourced and evaluated early-stage startups across technology, healthcare, and consumer sectors, delivering financial models, market research, and due diligence that directly shaped investment decisions',
-        'Drafted and presented investment memos to partners, contributing insights on founder-market fit, growth potential, and sector trends that influenced portfolio strategy and investment committee outcomes'
+        'Sourced and evaluated early stage startups across technology, healthcare, and consumer sectors, delivering financial models, market research, and due diligence that directly shaped investment decisions',
+        'Drafted and presented investment memos to partners, contributing insights on founder market fit, growth potential, and sector trends that influenced portfolio strategy and investment committee outcomes'
       ],
       accomplishments: [],
       tools: ['Excel', 'Financial modeling', 'Market research'],
@@ -60,7 +60,7 @@ var experienceData = {
         'Supported global procurement operations for an international agribusiness, spanning ERP systems, supplier analytics, and business intelligence.',
       responsibilities: [
         'Managed global procurement by processing high volumes of vouchers and material requests in Microsoft Dynamics AX and IPS, ensuring compliance and coordinating fulfillment across vendors in Africa, South America, and Europe',
-        'Led a supplier consolidation initiative by analyzing purchasing data, costs, and dependencies to streamline the vendor base, enhance sourcing efficiency, and implement an evaluation framework that improved decision-making and supplier performance',
+        'Led a supplier consolidation initiative by analyzing purchasing data, costs, and dependencies to streamline the vendor base, enhance sourcing efficiency, and implement an evaluation framework that improved decision making and supplier performance',
         'Collaborated with Treasury and Business Intelligence to drive ERP transition insights and build Power BI dashboards and Excel models that optimized procurement KPIs, identified inefficiencies, and shaped strategic decisions'
       ],
       accomplishments: [],
@@ -77,7 +77,7 @@ var experienceData = {
       description:
         'Delivered competitive intelligence and growth strategy work for a leading architecture and design exhibition brand.',
       responsibilities: [
-        'Developed a competitive intelligence study across 3 Latin American markets to benchmark positioning, identify regional whitespace, and deliver insights that shaped the go-to-market and audience segmentation strategy for Bolivia',
+        'Developed a competitive intelligence study across 3 Latin American markets to benchmark positioning, identify regional whitespace, and deliver insights that shaped the go to market and audience segmentation strategy for Bolivia',
         'Designed a University Ambassadors Program using demographic modeling, institutional targeting, and KPI forecasting, presenting to senior leadership with a projected 15 to 20% lift in engagement among 18 to 25 year olds and potential for national rollout'
       ],
       accomplishments: [],
@@ -111,7 +111,7 @@ var experienceData = {
         'Internship in the financial risk function of one of Bolivia\u2019s largest banks, working on liquidity analysis and risk dashboards.',
       responsibilities: [
         'Executed an autonomous liquidity analysis that improved visibility into funding flows by 40%, revealed structural vulnerabilities, and informed executive decisions that strengthened financial resilience in volatile markets',
-        'Partnered with the Business Intelligence team to build dashboards in Tableau and Power BI and analyze credit, market, and operational risks, enabling proactive mitigation strategies and data-driven adjustments to the bank\u2019s enterprise risk frameworks'
+        'Partnered with the Business Intelligence team to build dashboards in Tableau and Power BI and analyze credit, market, and operational risks, enabling proactive mitigation strategies and data driven adjustments to the bank\u2019s enterprise risk frameworks'
       ],
       accomplishments: [],
       tools: ['Tableau', 'Power BI', 'Excel'],
@@ -127,7 +127,7 @@ var experienceData = {
       description:
         'Customer data analysis and content strategy for a real estate firm.',
       responsibilities: [
-        'Conducted in-depth quantitative customer data analysis using Excel to identify key markets and prospective clients, fueling targeted marketing campaigns that drove a 44% surge in customer engagement and a 26% increase in house sales',
+        'Conducted in depth quantitative customer data analysis using Excel to identify key markets and prospective clients, fueling targeted marketing campaigns that drove a 44% surge in customer engagement and a 26% increase in house sales',
         'Crafted 15+ articles and visual reports, edited videos, and created social media content for Instagram and Facebook, boosting engagement and driving sales growth'
       ],
       accomplishments: [],
@@ -142,7 +142,7 @@ var experienceData = {
       start: 'May 2023',
       end: 'August 2023',
       description:
-        'First professional experience, combining client-facing sales work with process automation.',
+        'First professional experience, combining client facing sales work with process automation.',
       responsibilities: [
         'Hosted personalized property tours and open houses, matching families with homes based on their needs and local market trends',
         'Implemented an automated inquiry system, cutting manual responses by 55% and boosting efficiency and customer engagement'

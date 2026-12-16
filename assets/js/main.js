@@ -153,7 +153,7 @@
           });
       } else {
         // mailto: fallback, opens the visitor's email client with the
-        // message pre-filled. Works with no backend and no form service.
+        // message prefilled. Works with no backend and no form service.
         var subject = '[Portfolio] ' + (reason || 'Message') + ', ' + name;
         var bodyLines = [
           'Name: ' + name,
@@ -168,7 +168,7 @@
           '?subject=' + encodeURIComponent(subject) +
           '&body=' + encodeURIComponent(bodyLines.join('\n'));
         window.location.href = href;
-        setStatus('Your email client should open with the message pre-filled. If it does not, email me directly.', 'ok');
+        setStatus('Your email client should open with the message prefilled. If it does not, email me directly.', 'ok');
       }
     });
   }
