@@ -18,7 +18,7 @@ My personal portfolio site: finance, business analytics and AI projects, plus ex
 | About | Background, education and languages |
 | Contact | Email, LinkedIn and GitHub |
 
-Featured work includes [Snippet](https://github.com/adityak8989/UBC_2026_Snippet) (onchain clip licensing, UBC 2026 hackathon), [EquityIQ](https://github.com/EstebanAnez/EquityIQ) (AI equity research agent), [Scout](https://github.com/EstebanAnez/Scout) (AI business analyst), equity research and valuation reports, and a Best Poster public debt forecasting model.
+Featured work includes [Testigo](https://github.com/EstebanAnez/testigo) (Solana Seeker app for person to person dollar deals, Long Tail hackathon), [SafeSend](https://github.com/EstebanAnez/safesend) (confirmation of payee for stablecoin payouts, 3rd place KUBI capstone), [Agent Tip Jar](https://github.com/EstebanAnez/agent-tip-jar) (Solana Challenge winner), [Snippet](https://github.com/EstebanAnez/snippet) (onchain clip licensing, UBC 2026 hackathon), a first place Maple Finance crypto research thesis, [EquityIQ](https://github.com/EstebanAnez/EquityIQ) (AI equity research agent), [Scout](https://github.com/EstebanAnez/Scout) (AI business analyst), equity research and valuation reports, and a Best Poster public debt forecasting model.
 
 ## How it's built
 
