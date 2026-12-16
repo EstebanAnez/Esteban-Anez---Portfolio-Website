@@ -15,6 +15,123 @@
 var portfolioData = {
   projects: [
     {
+      id: 'testigo',
+      title: 'Testigo: Witness for Person to Person Dollar Deals (Long Tail Hackathon)',
+      summary:
+        'A native Android app for the Solana Seeker that checks a dollar offer against a fair rate from live CoinGecko data, then watches Solana while you get paid and catches fake tokens and short payments.',
+      description:
+        'In Bolivia and across Latin America, people protect their savings by buying dollars from strangers in WhatsApp groups, and more of those deals now settle in USDT. The scams are simple: a token named "Tether USD" that is not real USDT, or a payment that arrives short. Testigo ("witness" in Spanish) sits in the middle of the deal. It reads an offer pasted or shared from a chat, judges the rate against CoinGecko data and local exchanges, shows a Solana Pay QR for the exact amount, verifies the payment on chain by mint, owner and amount, and anchors a receipt that both sides sign. I built it solo for the CoinGecko and Superteam Long Tail hackathon, Seeker Mobile Apps track.',
+      image: 'assets/projects/testigo.png',
+      imageAlt: 'Testigo: fake USDT caught, shown on a phone payment request screen',
+      category: 'Blockchain & AI',
+      date: 'December 2026',
+      organization: 'Long Tail Hackathon by CoinGecko and Superteam, Seeker Mobile Apps track',
+      context: 'Solo build in four days; results announced December 22, 2026',
+      problem:
+        'People trading dollars person to person cannot easily tell whether a rate is fair, whether the token they received is real USDT, or whether the full amount arrived before they hand over cash.',
+      objective:
+        'Give both sides of an in person deal a neutral witness that reads the chain, not the payer\'s screen, and leaves a receipt both can trust.',
+      process: [
+        'Built the Android app in React Native and Expo on Solana Mobile\'s template, with Mobile Wallet Adapter and Seeker Connect',
+        'Parsed offers in Spanish and English, including local number formats and slang, into a Fair, Expensive or Too good to be true verdict',
+        'Built a Hono proxy on Vercel that keeps the CoinGecko API key off the phone and serves fair ranges for seven currencies',
+        'Verified payments on chain through Solana Pay references, checking mint, owner, amount and confirmation to flag fake tokens and short payments',
+        'Added a receipt flow where both sides sign the deal hash and the hash is anchored in a devnet memo',
+        'Shipped a signed release APK with a judge mode, 276 app tests and 85 proxy tests running in CI'
+      ],
+      tools: ['React Native', 'Expo', 'TypeScript', 'Solana Kit', 'Solana Pay', 'Mobile Wallet Adapter', 'CoinGecko API', 'Hono', 'Vercel'],
+      skills: ['Mobile app development', 'Payments product design', 'Fraud detection', 'Solo product delivery'],
+      results: [
+        'Signed release APK on GitHub that runs end to end on devnet, with live CoinGecko data',
+        'Catches fake USDT and short payments from real devnet transfers and explains each verdict in plain words',
+        'Submitted to the Seeker Mobile Apps track, one of about 430 entries in that track and 4,000 across the hackathon'
+      ],
+      lessons:
+        'Start from a problem you have seen up close. Every design choice was easier because I knew exactly how these deals happen back home.',
+      githubUrl: 'https://github.com/EstebanAnez/testigo',
+      liveUrl: '',
+      videoUrl: 'https://youtu.be/mo7wvjigmIk',
+      dashboardUrl: '',
+      reportUrl: '',
+      tags: ['Blockchain', 'Payments', 'Mobile', 'Full Stack'],
+      featured: true
+    },
+    {
+      id: 'safesend',
+      title: 'SafeSend Payee Check: Confirmation of Payee for Stablecoin Payouts',
+      summary:
+        'Stops businesses from paying the wrong wallet. Payees prove they control their address with a free signature, and every payout row is checked for lookalike addresses before anything is sent.',
+      description:
+        'Stablecoin payouts are irreversible, and finance teams paste wallet addresses from spreadsheets, invoices and emails. SafeSend brings the bank world\'s Confirmation of Payee to stablecoins. Each payee verifies their wallet once with a free EIP-712 signature, an address change needs approval from the old verified wallet, and every payout row comes back as Verified payee, Needs approval or Do not send, with the reason. It also offers an API any payout tool can call before sending, an exportable audit log and "Was this you?" alerts. It became our capstone for the KU Blockchain Institute Accelerator, where it placed third.',
+      image: 'assets/projects/safesend.png',
+      imageAlt: 'SafeSend logo with the tagline Check before you send',
+      category: 'Blockchain & AI',
+      date: 'December 2026',
+      organization: 'KU Blockchain Institute (KUBI) Accelerator capstone',
+      context: 'Cohort capstone; I led the build and wrote most of the code',
+      problem:
+        'A fake "we changed our wallet" email or a lookalike address copied from history can send an irreversible payout to a scammer. Researchers have counted about 270 million address poisoning attacks on Ethereum and BSC.',
+      objective:
+        'Make a wallet address as trustworthy as a verified bank account before a business releases a payout.',
+      process: [
+        'Designed the payee verification flow with EIP-712 signatures, including smart wallets that are not yet deployed (ERC-6492)',
+        'Built a rules engine that checks each payout row for unverified payees, changed addresses, cooling off periods and lookalikes of verified addresses',
+        'Built the Next.js app, CSV payout check, approval flow with logged notes, audit log export and a public check API',
+        'Tested it with 434 unit and integration tests, browser accessibility checks and a frozen evaluation set'
+      ],
+      tools: ['Next.js', 'TypeScript', 'viem', 'wagmi', 'Base Sepolia', 'EIP-712', 'Vitest', 'Playwright', 'Vercel'],
+      skills: ['Payments risk', 'Product design', 'Full stack development', 'Team leadership'],
+      results: [
+        '3rd place, KU Blockchain Institute Accelerator capstone (December 2026)',
+        'Live testnet prototype with a public demo and an API for payout tools'
+      ],
+      lessons:
+        'Judges asked for more of the trust logic to live on chain. A strong payments product still has to show clearly why the blockchain part matters, and that is the next step for SafeSend.',
+      githubUrl: 'https://github.com/EstebanAnez/safesend',
+      liveUrl: 'https://safesend-one.vercel.app/business',
+      dashboardUrl: '',
+      reportUrl: '',
+      tags: ['Blockchain', 'Payments', 'Risk', 'Full Stack'],
+      featured: true
+    },
+    {
+      id: 'agent-tip-jar',
+      title: 'Agent Tip Jar: An AI Agent That Pays on Solana (Solana Challenge Winner)',
+      summary:
+        'An AI agent with its own Solana wallet. It pays for APIs over HTTP 402 (x402), tips people from plain English requests and leaves an onchain receipt for every payment.',
+      description:
+        'Built during the Solana workshop at the University Blockchain Conference 2026. You tell Claude Code who to tip in plain English, and it sends SOL with a memo explaining why, in one transaction. A second flow shows an agent paying for an API by itself: the server answers with HTTP 402 and a price, the agent pays on devnet with a one time nonce, and the server checks the transaction on chain before returning the answer.',
+      image: 'assets/projects/agent-tip-jar.png',
+      imageAlt: 'Agent Tip Jar title slide with a terminal showing a tip sent on devnet',
+      category: 'Blockchain & AI',
+      date: 'November 2026',
+      organization: 'Solana Challenge, University Blockchain Conference 2026',
+      context: 'Individual build during the conference workshop',
+      problem:
+        'AI agents can call tools but cannot easily pay for them, and payments made by software need a clear record of why they happened.',
+      objective:
+        'Show an agent that can pay and get paid on Solana safely, with spending limits and a verifiable receipt for every transfer.',
+      process: [
+        'Wrote the tip script that sends a transfer and a memo in one transaction and prints an Explorer receipt',
+        'Built a small paid API that answers with HTTP 402, a price and a single use nonce',
+        'Built the agent loop that pays automatically, refuses anything over 0.01 SOL or off devnet, and retries with the signature',
+        'Connected it to Claude Code with the Solana Developer MCP so plain English requests run the right command'
+      ],
+      tools: ['TypeScript', 'Solana Kit', 'x402', 'Claude Code', 'Solana MCP', 'Node.js'],
+      skills: ['AI agents', 'Blockchain payments', 'API design'],
+      results: [
+        'Winner, Solana Challenge at UBC 2026',
+        'Real devnet receipts for the API payment and tips, linked in the repo'
+      ],
+      lessons: 'Agents need guardrails before they need features. A hard spending cap made the demo safe to run in front of anyone.',
+      githubUrl: 'https://github.com/EstebanAnez/agent-tip-jar',
+      liveUrl: 'https://estebananez.github.io/agent-tip-jar/',
+      dashboardUrl: '',
+      reportUrl: '',
+      tags: ['Blockchain', 'AI', 'Agents', 'Payments'],
+      featured: true
+    },
+    {
       id: 'snippet',
       title: 'Snippet: Onchain Clip Licensing (UBC 2026 Hackathon)',
       summary:
@@ -46,8 +163,9 @@ var portfolioData = {
       ],
       lessons:
         'The best crypto UX hides the crypto. Passkeys and sponsored gas let a first time buyer pay in USDC without ever seeing a wallet or a seed phrase.',
-      githubUrl: 'https://github.com/adityak8989/UBC_2026_Snippet',
+      githubUrl: 'https://github.com/EstebanAnez/snippet',
       liveUrl: 'https://snippet-gamma.vercel.app',
+      videoUrl: 'https://www.youtube.com/watch?v=BNFDRMR4Yuw',
       dashboardUrl: '',
       reportUrl: '',
       tags: ['Blockchain', 'AI', 'Payments', 'Full Stack'],
@@ -57,15 +175,15 @@ var portfolioData = {
       id: 'maple-research',
       title: 'Maple Finance (SYRUP) Crypto Research Thesis',
       summary:
-        'A long thesis on an onchain institutional lender with a $0.17 price target, backed by every vault flow rebuilt from raw onchain data. Finalist at the Franklin Templeton competition.',
+        'A long thesis on an onchain institutional lender with a $0.17 price target, backed by every vault flow rebuilt from raw onchain data. Won first place in our track at the Franklin Templeton competition.',
       description:
         'For the Franklin Templeton Crypto Research Competition at the University Blockchain Conference, our team built a long thesis on Maple Finance (SYRUP), an onchain institutional lender. We set a $0.17 price target (27.7% upside) from probability weighted bear, base and bull revenue scenarios with sensitivity analysis, and tested the core credit claim directly on chain by rebuilding every deposit and withdrawal in Maple\'s two largest stablecoin vaults.',
       image: 'assets/projects/maple.png',
-      imageAlt: 'Maple Finance research card showing the $0.17 price target and $360M of rebuilt vault flows',
+      imageAlt: 'Maple Finance research card showing the $0.17 price target, $360M of rebuilt vault flows and a 1st place badge',
       category: 'Crypto Research',
       date: 'November 2026',
       organization: 'Franklin Templeton Crypto Research Competition, University Blockchain Conference',
-      context: 'Team research competition; selected as one of three finalists in the Long under $250M track',
+      context: 'Team research competition; first place in the Long under $250M track',
       problem:
         'Onchain lenders publish their own dashboards, but investors need independent evidence that redemptions clear and loans hold their value.',
       objective:
@@ -74,14 +192,14 @@ var portfolioData = {
         'Built bear, base and bull revenue scenarios with probability weights and sensitivity analysis',
         'Queried raw onchain data with SQL in Allium to rebuild every deposit and withdrawal in the two largest stablecoin vaults',
         'Reconciled the rebuilt flows to Maple\'s own dashboard',
-        'Pitched the thesis live to judges as a finalist'
+        'Pitched the thesis live to judges as a finalist and won the track'
       ],
       tools: ['SQL', 'Allium', 'Blockworks', 'Excel', 'Scenario analysis'],
       skills: ['Crypto research', 'Onchain data analysis', 'Valuation', 'Pitching'],
       results: [
         '$0.17 price target, 27.7% upside',
         'Showed $360M cleared over 24 days with no vault markdown, reconciling to Maple\'s dashboard within $2M',
-        'Finalist, Long under $250M track'
+        '1st place, Long under $250M track'
       ],
       lessons: 'In crypto the data is public, so the strongest argument is the one you can rebuild yourself from the chain.',
       githubUrl: '',
@@ -128,7 +246,45 @@ var portfolioData = {
       dashboardUrl: '',
       reportUrl: '',
       tags: ['AI', 'Python', 'Finance', 'Agents'],
-      featured: true
+      featured: false
+    },
+    {
+      id: 'glassbox',
+      title: 'Glassbox: Machine Learning Without the Black Box',
+      summary:
+        'A machine learning toolbox that takes someone who has never built a model from a spreadsheet to a decision they can defend, explaining every step in plain English.',
+      description:
+        'Glassbox is our team\'s final project for BSAN 750 (Foundations of Machine Learning and AI). One page walks through five steps: check the data for leakage and timing problems, choose the inputs, train and compare four models, see why the model made a prediction, and pick an action threshold based on what each mistake costs. Each step ends with a coach card that explains what the results show and what they cannot tell you.',
+      image: 'assets/projects/glassbox.png',
+      imageAlt: 'Glassbox home screen with five steps from data to decision',
+      category: 'Machine Learning',
+      date: 'December 2026',
+      organization: 'BSAN 750, University of Kansas School of Business',
+      context: 'Team of four; I wrote the most commits',
+      problem:
+        'A model score like "34% chance of cancellation" does not tell a manager whether the data can be trusted, why the model said it, or what a wrong call costs.',
+      objective:
+        'Build a tool that answers those three questions on screen with the user\'s own data.',
+      process: [
+        'Built a leakage detector and a prediction point check that leaves out details not known when the prediction is made',
+        'Tuned logistic regression, random forest, gradient boosting and a neural network with 3 fold cross validation, then tested the chosen model once',
+        'Explained single predictions with permutation importance and the one change that would flip the decision',
+        'Turned the costs of catches, false alarms and misses into an action threshold and a drafted decision memo',
+        'Added automated tests in GitHub Actions and deployed on Streamlit'
+      ],
+      tools: ['Python', 'scikit-learn', 'pandas', 'Streamlit', 'pytest', 'GitHub Actions'],
+      skills: ['Machine learning', 'Explainable AI', 'Cost based decision making', 'Teamwork'],
+      results: [
+        'Live app deployed on Streamlit with a worked hotel cancellation example',
+        'Test suite running on every change'
+      ],
+      lessons: 'A model is only useful when the person acting on it understands its limits.',
+      githubUrl: 'https://github.com/x20xCurtiZx21x/Glassbox',
+      liveUrl: 'https://glassbox-bsan750.streamlit.app',
+      dashboardUrl: '',
+      reportUrl: '',
+      tags: ['Machine Learning', 'Python', 'AI'],
+      featured: false
     },
     {
       id: 'apm-portfolio',
@@ -402,6 +558,7 @@ var portfolioData = {
     var cls = 'btn btn-outline' + (small ? ' btn-sm' : '');
     var out = [];
     if (p.liveUrl) out.push('<a class="' + cls + '" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener">Live demo</a>');
+    if (p.videoUrl) out.push('<a class="' + cls + '" href="' + esc(p.videoUrl) + '" target="_blank" rel="noopener">Demo video</a>');
     if (p.githubUrl) out.push('<a class="' + cls + '" href="' + esc(p.githubUrl) + '" target="_blank" rel="noopener">GitHub</a>');
     if (p.dashboardUrl) out.push('<a class="' + cls + '" href="' + esc(p.dashboardUrl) + '" target="_blank" rel="noopener">Dashboard</a>');
     if (p.reportUrl) out.push('<a class="' + cls + '" href="' + esc(p.reportUrl) + '" target="_blank" rel="noopener">Report</a>');
