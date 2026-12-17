@@ -249,6 +249,43 @@ var portfolioData = {
       featured: false
     },
     {
+      id: 'enterprise-data-management',
+      title: 'Enterprise Data Management: SQL, Warehousing, Spark and Graphs',
+      summary:
+        'A four part technical blog and code repository: auditing data with SQL, building a star schema warehouse in Oracle, Spark schema on read, and graph queries in Neo4j.',
+      description:
+        'Coursework from BSAN 726 at KU, written up as a public blog series with the code on GitHub. Every result is checked against a source total, a row count or the schema itself, which is how each post found a query that ran without errors but gave the wrong answer.',
+      image: 'assets/projects/enterprise-data-management.png',
+      imageAlt: 'Star schema with a sales fact table and customer, product and date dimensions',
+      category: 'Data Engineering',
+      date: 'December 2026',
+      organization: 'BSAN 726, University of Kansas School of Business',
+      context: 'Individual coursework, published as a blog series',
+      problem:
+        'Queries and pipelines often return confident numbers that are wrong: joins that duplicate rows, labels stored inconsistently, numbers read as text.',
+      objective:
+        'Build and document small but complete data systems, and show the checks that prove each result.',
+      process: [
+        'Audited a retail database in SQL and caught a GenAI join that double counted $5,400 in team sales',
+        'Built a star schema warehouse with identity surrogate keys, a staging table and foreign keys, then reconciled rows, totals and keys against the source',
+        'Explored 155,465 FAA wildlife strike reports with Spark SQL and fixed a revenue column that sorted as text',
+        'Modeled 54,928 trade flows as a Neo4j graph and compared a Cypher pattern with the equivalent four join SQL query'
+      ],
+      tools: ['Oracle SQL', 'Spark SQL', 'PySpark', 'Neo4j', 'Cypher', 'draw.io'],
+      skills: ['Data quality auditing', 'Dimensional modeling', 'ETL', 'Reconciliation', 'Reviewing AI generated code'],
+      results: [
+        'Warehouse reconciled to the source: 103 of 103 rows and $138,549.50 in both',
+        'Four published blog posts with code, diagrams and result screenshots'
+      ],
+      lessons: 'A query that runs is not proof that it is right; reconcile every number against something you trust.',
+      githubUrl: 'https://github.com/EstebanAnez/bsan726-enterprise-data-management',
+      liveUrl: '',
+      dashboardUrl: '',
+      reportUrl: 'writing.html',
+      tags: ['SQL', 'Data Engineering', 'Spark', 'Neo4j'],
+      featured: false
+    },
+    {
       id: 'glassbox',
       title: 'Glassbox: Machine Learning Without the Black Box',
       summary:
