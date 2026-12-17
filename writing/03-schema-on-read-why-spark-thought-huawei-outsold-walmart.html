@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schema on Read: Why Spark Thought Huawei Outsold Walmart | Esteban Añez Velarde</title>
+  <meta name="description" content="From Hadoop to Spark SQL in Colab, and the data type check nobody runs for you">
+  <meta name="author" content="Esteban Añez Velarde">
+  <meta name="keywords" content="finance analyst, business analytics, risk analysis, data visualization, investment analysis, procurement, supply chain, University of Kansas, portfolio">
+  <meta name="theme-color" content="#f6f7fa">
+  <link rel="canonical" href="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/writing/03-schema-on-read-why-spark-thought-huawei-outsold-walmart.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Schema on Read: Why Spark Thought Huawei Outsold Walmart">
+  <meta property="og:description" content="From Hadoop to Spark SQL in Colab, and the data type check nobody runs for you">
+  <meta property="og:url" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/writing/03-schema-on-read-why-spark-thought-huawei-outsold-walmart.html">
+  <meta property="og:image" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/assets/writing/d6_text_vs_number_sort.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Esteban Añez Velarde | Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Schema on Read: Why Spark Thought Huawei Outsold Walmart">
+  <meta name="twitter:description" content="From Hadoop to Spark SQL in Colab, and the data type check nobody runs for you">
+  <meta name="twitter:image" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/assets/writing/d6_text_vs_number_sort.png">
+
+  <!-- Icons & manifest -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/writing.css">
+
+  <!-- Apply saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('eav-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="../index.html">
+      <img src="../assets/images/logo.png" alt="" width="47" height="47">
+      <span class="brand-name">Esteban Añez<span class="brand-sub">Finance and analytics</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../writing.html" aria-current="page">Writing</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-sm nav-resume-btn" href="../assets/documents/Esteban-Anez-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg> Resume</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="nav-burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article class="section post">
+  <div class="container post-container">
+    <header class="post-header">
+      <p class="eyebrow">Part 3 of 4 · Hadoop and Spark</p>
+      <h1>Schema on Read: Why Spark Thought Huawei Outsold Walmart</h1>
+      <p class="post-subtitle">From Hadoop to Spark SQL in Colab, and the data type check nobody runs for you</p>
+      <p class="post-meta">Esteban Añez Velarde · December 2026 · 5 min read · <a href="https://github.com/EstebanAnez/bsan726-enterprise-data-management" target="_blank" rel="noopener">Code on GitHub</a></p>
+    </header>
+    <div class="post-body">
+<p>In parts <a href="01-the-query-ran-the-answer-was-wrong.html">1</a> and
+<a href="02-from-transactions-to-a-star-schema.html">2</a> everything
+lived in Oracle, a database that enforces types and keys before data is
+even allowed in. This post is about leaving that safety net for Spark,
+where you can query a raw CSV in seconds, and where a column of revenue
+numbers can quietly turn into a column of text.</p>
+<h2 id="why-hadoop-existed-in-the-first-place">Why Hadoop existed in the
+first place</h2>
+<p>When data outgrows one machine, you have two choices: buy a bigger
+machine (vertical scaling, which gets expensive fast) or spread the work
+across many ordinary machines (horizontal scaling). Hadoop made the
+second option practical. Three pieces do the work:</p>
+<ul>
+<li><strong>HDFS</strong>, the Hadoop Distributed File System, splits
+each file into large blocks (typically 128 MB) and stores copies of
+every block on several machines. A <strong>NameNode</strong> keeps the
+map of which blocks live where, and <strong>DataNodes</strong> hold the
+blocks. If a disk dies, another copy takes over.</li>
+<li><strong>MapReduce</strong> is the programming model: a <em>map</em>
+step processes each block where it lives, and a <em>reduce</em> step
+combines the partial results. The idea is to move the computation to the
+data instead of the data to the computation.</li>
+<li><strong>YARN</strong> schedules jobs and manages the cluster's
+resources.</li>
+</ul>
+<figure><img loading="lazy" src="../assets/writing/d5_hdfs.png"
+alt="How HDFS splits and replicates a file across DataNodes" ><figcaption>How HDFS splits and replicates a file across DataNodes</figcaption></figure>
+<p>The catch with MapReduce is that every step writes its results back
+to disk. For anything iterative, like machine learning or exploratory
+queries, that is slow.</p>
+<h2 id="what-spark-changed">What Spark changed</h2>
+<p>Spark keeps the distributed idea but holds data <strong>in
+memory</strong> as resilient distributed datasets (RDDs). Operations
+come in two kinds. <strong>Transformations</strong> (filter, select,
+group) only describe what to do, and Spark builds them into a plan
+without running anything. <strong>Actions</strong> (show, count,
+collect) trigger the actual work. This lazy evaluation lets Spark
+optimize the whole chain at once. On top of RDDs,
+<strong>DataFrames</strong> and <strong>Spark SQL</strong> let you work
+with named columns and plain SQL, which is how most analysts and data
+engineers use Spark today.</p>
+<p>The other big difference from Oracle is when the structure of the
+data is decided:</p>
+<ul>
+<li><strong>Schema on write (Oracle):</strong> you create a table with
+types first. Data that does not fit is rejected at load time.</li>
+<li><strong>Schema on read (Spark):</strong> the file stays as it is.
+Spark decides how to interpret the columns at the moment you read
+it.</li>
+</ul>
+<p>Schema on read is wonderful for speed and flexibility. It also means
+the type check now happens wherever you remember to do it.</p>
+<h2 id="exploring-155465-wildlife-strikes">Exploring 155,465 wildlife
+strikes</h2>
+<p>For my own dataset I used the FAA National Wildlife Strike Database,
+which my group also used for our class project: 155,465 reports of
+aircraft colliding with birds and other wildlife from 2016 through 2025.
+In Colab, the whole exploration takes a handful of lines:</p>
+<pre class="python"><code>faa = spark.read.csv(&quot;FAA2025.csv&quot;, header=True, inferSchema=True)
+
+faa.describe(&quot;INCIDENT_YEAR&quot;, &quot;HEIGHT&quot;, &quot;SPEED&quot;, &quot;DISTANCE&quot;).show()
+faa.groupBy(&quot;TIME_OF_DAY&quot;).count().orderBy(&quot;count&quot;, ascending=False).show()
+
+faa.createOrReplaceTempView(&quot;FAA_Strikes&quot;)
+spark.sql(&quot;&quot;&quot;
+    SELECT STATE, COUNT(*) AS Total_Strikes
+    FROM FAA_Strikes
+    WHERE STATE IS NOT NULL
+    GROUP BY STATE
+    ORDER BY Total_Strikes DESC
+&quot;&quot;&quot;).show(10)</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p3_describe_groupby.png"
+alt="describe() and the TIME_OF_DAY counts" ><figcaption>describe() and the TIME_OF_DAY counts</figcaption></figure>
+<p>Two things jumped out. First, the biggest "time of day" group is
+<code>NULL</code>: 76,569 reports, almost half the data, have no time of
+day recorded. Daytime is the largest known group with 47,425. Any chart
+of "when strikes happen" built on this column silently describes only
+half the reports. Second, <code>describe()</code> shows that height is
+filled in for only 64,544 rows, so altitude analysis has the same
+caveat.</p>
+<figure><img loading="lazy" src="../assets/writing/p3_strikes_by_state.png"
+alt="Strikes by state: Texas 14,909, Florida 13,039, California 10,041" ><figcaption>Strikes by state: Texas 14,909, Florida 13,039, California 10,041</figcaption></figure>
+<p>Texas, Florida and California report the most strikes. That probably
+says as much about how many flights those states handle as it does about
+wildlife risk, a reminder that counts are not rates.</p>
+<p>Notice what I did not have to do. In Oracle I would create a table,
+define every column type, and load the file before running a single
+query. In Spark the CSV stayed a file,
+<code>createOrReplaceTempView</code> gave it a name for the session, and
+SQL ran directly against it. That convenience is the whole point of
+schema on read, and also the setup for the problem below.</p>
+<h2 id="the-bug-revenue-stored-as-text">The bug: revenue stored as
+text</h2>
+<p>We also used the Fortune Global 500 list for 2024. If you read it the
+simplest way, with only <code>header=True</code>, Spark does not guess
+types at all. Every column comes in as a string:</p>
+<pre class="python"><code>fortune = spark.read.csv(fortune_file, header=True)
+fortune.printSchema()          # RevenueMil: string
+fortune.createOrReplaceTempView(&quot;FortuneCompanies&quot;)
+
+spark.sql(&quot;&quot;&quot;
+    SELECT Company, RevenueMil
+    FROM FortuneCompanies
+    ORDER BY RevenueMil DESC
+&quot;&quot;&quot;).show(5)</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p3_string_sort.png"
+alt="Sorted as text, Huawei, Societe Generale and Bosch come first" ><figcaption>Sorted as text, Huawei, Societe Generale and Bosch come first</figcaption></figure>
+<p>Walmart has the highest revenue on the list, about $648 billion. It
+did not appear in the top five. Huawei did, at $99,470.30 million.</p>
+<p>The query was not broken, it was doing exactly what I asked: sorting
+<strong>text</strong>. Text sorts character by character, like a
+dictionary. After the dollar sign, "9" beats "6", so
+<code>$99,470.30</code> lands above <code>$648,125</code> no matter how
+many digits follow. Every company whose revenue starts with a 9 floats
+to the top.</p>
+<figure><img loading="lazy" src="../assets/writing/d6_text_vs_number_sort.png"
+alt="Why a text sort puts $99,470.30 above $648,125" ><figcaption>Why a text sort puts $99,470.30 above $648,125</figcaption></figure>
+<p>My first instinct was the standard fix,
+<code>inferSchema=True</code>, which tells Spark to sample the data and
+guess types. It would not have helped here, and I tested it to be sure:
+with <code>inferSchema=True</code>, Spark correctly turns
+<code>Rank</code> into an integer, but <code>RevenueMil</code> is still
+a string. Spark can only infer a number if the value looks like one, and
+<code>$648,125</code> contains a dollar sign and a comma. The real fix
+is to clean the text and then cast it:</p>
+<pre class="python"><code>spark.sql(&quot;&quot;&quot;
+    SELECT Company,
+           CAST(REPLACE(REPLACE(RevenueMil, &#39;$&#39;, &#39;&#39;), &#39;,&#39;, &#39;&#39;) AS DOUBLE) AS RevenueMil
+    FROM FortuneCompanies
+    ORDER BY RevenueMil DESC
+&quot;&quot;&quot;).show(5)</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p3_cast_sort.png"
+alt="After the cast: Walmart, Amazon, State Grid, Saudi Aramco, Sinopec Group" ><figcaption>After the cast: Walmart, Amazon, State Grid, Saudi Aramco, Sinopec Group</figcaption></figure>
+<p>Now Walmart leads, followed by Amazon, State Grid, Saudi Aramco and
+Sinopec Group, which matches the published list.</p>
+<p>This is the same lesson as part 1 in a new costume. Oracle would have
+refused to load <code>$648,125</code> into a <code>NUMBER</code> column
+and forced me to deal with it on day one. Spark accepted it without
+complaint and handed me a confident, wrong ranking. <strong>With schema
+on read, <code>printSchema()</code> is not optional.</strong> It is the
+type check the database used to do for you.</p>
+<h2 id="when-i-would-reach-for-spark">When I would reach for Spark</h2>
+<ul>
+<li>Files too large for one machine, or data that arrives as raw files
+in a data lake.</li>
+<li>Exploration where creating tables first would slow you down.</li>
+<li>Pipelines that combine SQL with Python, or feed machine
+learning.</li>
+</ul>
+<p>For a few thousand clean, structured rows that need strict integrity,
+Oracle or any relational database is still the better home.</p>
+<p>In <strong>part 4</strong>, the last one, I look at a completely
+different shape of data: a network of countries and trade flows in
+Neo4j, where one line of Cypher replaced four SQL joins, and a
+misspelled property name returned zero instead of an error.</p>
+<hr />
+<p><em>References for this post are collected at the end of part
+4.</em></p>
+
+    </div>
+    <nav class="post-nav" aria-label="Series navigation"><a class="post-nav-link" href="02-from-transactions-to-a-star-schema.html"><span>Previous</span>From Transactions to a Star Schema</a><a class="post-nav-link next" href="04-one-pattern-instead-of-four-joins.html"><span>Next</span>One Pattern Instead of Four Joins</a></nav>
+    <p class="post-back"><a href="../writing.html">All posts in this series</a></p>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Esteban Añez Velarde</h3>
+        <p>Finance and business analytics professional. I turn complex financial and operational data into clear, practical decisions.</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../writing.html">Writing</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/esteban-anez/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/EstebanAnez" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:estebana.velarde@gmail.com">Email</a></li>
+          <li><a href="../assets/documents/Esteban-Anez-Resume.pdf" download>Download resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="copyright-year">2026</span> Esteban Añez Velarde</span>
+      <span>Built with HTML, CSS, and JavaScript</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

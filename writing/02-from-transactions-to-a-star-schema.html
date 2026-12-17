@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Transactions to a Star Schema | Esteban Añez Velarde</title>
+  <meta name="description" content="Building a small sales warehouse in Oracle, and proving it matches the source">
+  <meta name="author" content="Esteban Añez Velarde">
+  <meta name="keywords" content="finance analyst, business analytics, risk analysis, data visualization, investment analysis, procurement, supply chain, University of Kansas, portfolio">
+  <meta name="theme-color" content="#f6f7fa">
+  <link rel="canonical" href="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/writing/02-from-transactions-to-a-star-schema.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="From Transactions to a Star Schema">
+  <meta property="og:description" content="Building a small sales warehouse in Oracle, and proving it matches the source">
+  <meta property="og:url" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/writing/02-from-transactions-to-a-star-schema.html">
+  <meta property="og:image" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/assets/writing/d3_star_schema.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Esteban Añez Velarde | Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Transactions to a Star Schema">
+  <meta name="twitter:description" content="Building a small sales warehouse in Oracle, and proving it matches the source">
+  <meta name="twitter:image" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/assets/writing/d3_star_schema.png">
+
+  <!-- Icons & manifest -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/writing.css">
+
+  <!-- Apply saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('eav-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="../index.html">
+      <img src="../assets/images/logo.png" alt="" width="47" height="47">
+      <span class="brand-name">Esteban Añez<span class="brand-sub">Finance and analytics</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../writing.html" aria-current="page">Writing</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-sm nav-resume-btn" href="../assets/documents/Esteban-Anez-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg> Resume</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="nav-burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article class="section post">
+  <div class="container post-container">
+    <header class="post-header">
+      <p class="eyebrow">Part 2 of 4 · Data warehousing and ETL</p>
+      <h1>From Transactions to a Star Schema</h1>
+      <p class="post-subtitle">Building a small sales warehouse in Oracle, and proving it matches the source</p>
+      <p class="post-meta">Esteban Añez Velarde · December 2026 · 7 min read · <a href="https://github.com/EstebanAnez/bsan726-enterprise-data-management" target="_blank" rel="noopener">Code on GitHub</a></p>
+    </header>
+    <div class="post-body">
+<p>In <a href="01-the-query-ran-the-answer-was-wrong.html">part 1</a> I
+audited a small retail database with SQL and found inconsistent region
+labels, a join that double counted sales, and prices below cost. In this
+post I use that same database as the source for a data warehouse. The
+goal was not a huge system. It was to go through every step a data
+engineer goes through, by hand, so the concepts behind drag and drop ETL
+tools stop being magic.</p>
+<h2 id="two-jobs-two-designs">Two jobs, two designs</h2>
+<p>The source database is an <strong>OLTP</strong> system (online
+transaction processing). It records each sale as it happens, so it is
+designed for fast inserts and updates and it is
+<strong>normalized</strong>: customers, products and sales live in
+separate tables so that each fact is stored once. If a customer moves,
+you update one row.</p>
+<p>A warehouse serves a different job, <strong>OLAP</strong> (online
+analytical processing). Managers want questions like "revenue by region
+by quarter" answered quickly over years of history. For that, a
+<strong>dimensional model</strong> works better: one tall, thin
+<strong>fact table</strong> of measurable events, surrounded by short,
+wide <strong>dimension tables</strong> that describe them. Drawn out, it
+looks like a star.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>OLTP database</th>
+<th>OLAP warehouse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Purpose</td>
+<td>Run the business</td>
+<td>Analyze the business</td>
+</tr>
+<tr class="even">
+<td>Typical query</td>
+<td>One record at a time</td>
+<td>Aggregates over many rows</td>
+</tr>
+<tr class="odd">
+<td>Design</td>
+<td>Normalized entities and relationships</td>
+<td>Facts and dimensions (star schema)</td>
+</tr>
+<tr class="even">
+<td>Data</td>
+<td>Current</td>
+<td>Current and historical</td>
+</tr>
+<tr class="odd">
+<td>Users</td>
+<td>Operational staff and applications</td>
+<td>Analysts and managers</td>
+</tr>
+</tbody>
+</table></div>
+<p>We discussed two schools of thought: Bill Inmon's enterprise
+warehouse in third normal form feeding data marts, and Ralph Kimball's
+warehouse built from dimensional data marts. For a single business
+process like sales, Kimball's star schema is the natural fit, so that is
+what I built.</p>
+<h2 id="step-1-design-before-code">Step 1: design before code</h2>
+<p>Kimball's method starts with four decisions, and writing them in one
+sentence each kept me honest:</p>
+<ul>
+<li><strong>Business process:</strong> product sales.</li>
+<li><strong>Grain:</strong> one row per sale line, meaning one product
+bought by one customer on one date within one order. This matches one
+row of the source sales table.</li>
+<li><strong>Facts:</strong> unit price, quantity and total amount.</li>
+<li><strong>Dimensions:</strong> customer, product and date. The order
+number stays in the fact table as a <strong>degenerate
+dimension</strong>, a key with no attributes of its own that still lets
+you group lines into baskets.</li>
+</ul>
+<figure><img loading="lazy" src="../assets/writing/d3_star_schema.png"
+alt="Star schema: FACT_SALES in the middle, with DIM_CUSTOMER, DIM_PRODUCT and DIM_DATE around it" ><figcaption>Star schema: FACT_SALES in the middle, with DIM_CUSTOMER, DIM_PRODUCT and DIM_DATE around it</figcaption></figure>
+<p>Declaring the grain first matters more than it sounds. If the grain
+is fuzzy, someone eventually joins a table at a different level of
+detail and you get the fan out problem from part 1, inside your
+warehouse.</p>
+<h2 id="step-2-dimensions-with-surrogate-keys">Step 2: dimensions with
+surrogate keys</h2>
+<p>Every dimension gets a <strong>surrogate key</strong>: a meaningless
+integer the warehouse generates, separate from the business key that
+came from the source. Oracle can generate it for you with an identity
+column.</p>
+<p>Why not just reuse <code>CUSTOMER_ID</code>? Business keys can
+change, can collide when you merge two source systems, and cannot track
+history. If a customer moves from Kansas to Virginia and you want old
+sales to stay in Kansas, you add a second customer row with a new
+surrogate key (a type 2 slowly changing dimension). That is impossible
+if the business key is the primary key.</p>
+<p>The load is also where the cleaning from part 1 finally becomes
+permanent. I combined first and last name into one column and
+standardized the region on the way in:</p>
+<pre class="sql"><code>CREATE TABLE DIM_CUSTOMER (
+    CUSTOMER_SK   NUMBER GENERATED ALWAYS AS IDENTITY,
+    CUSTOMER_ID   NUMBER NOT NULL,
+    CUSTOMER_NAME VARCHAR2(101),
+    ADDRESS       VARCHAR2(80),
+    CITY          VARCHAR2(40),
+    COUNTRY       VARCHAR2(50),
+    DATE_ADDED    DATE,
+    REGION        VARCHAR2(10),
+    EMAIL         VARCHAR2(100),
+    CONSTRAINT DIM_CUSTOMER_PK PRIMARY KEY (CUSTOMER_SK),
+    CONSTRAINT DIM_CUSTOMER_NK UNIQUE (CUSTOMER_ID)
+);
+
+INSERT INTO DIM_CUSTOMER
+    (CUSTOMER_ID, CUSTOMER_NAME, ADDRESS, CITY, COUNTRY, DATE_ADDED, REGION, EMAIL)
+SELECT CUSTOMER_ID,
+       TRIM(FIRST_NAME || &#39; &#39; || LAST_NAME),
+       ADDRESS, CITY, COUNTRY, DATE_ADDED,
+       UPPER(TRIM(REGION)),
+       EMAIL
+FROM PUR_CUSTOMER;</code></pre>
+<p>The unique constraint on <code>CUSTOMER_ID</code> is a small guard I
+added: it guarantees the business key maps to exactly one current row,
+which the fact load depends on.</p>
+<p>The date dimension is built from the distinct sales dates, with the
+calendar attributes analysts actually filter on:</p>
+<pre class="sql"><code>INSERT INTO DIM_DATE (SALES_DATE, DAY_OF_WEEK, MONTH_NAME, QUARTER_NAME, SALES_YEAR)
+SELECT DISTINCT
+       TRUNC(SALES_DATE),
+       TRIM(TO_CHAR(SALES_DATE, &#39;DAY&#39;,   &#39;NLS_DATE_LANGUAGE=ENGLISH&#39;)),
+       TRIM(TO_CHAR(SALES_DATE, &#39;MONTH&#39;, &#39;NLS_DATE_LANGUAGE=ENGLISH&#39;)),
+       &#39;Q&#39; || TO_CHAR(SALES_DATE, &#39;Q&#39;),
+       EXTRACT(YEAR FROM SALES_DATE)
+FROM PUR_SALES
+WHERE SALES_DATE IS NOT NULL;</code></pre>
+<p><code>TRUNC</code> is there on purpose. Oracle <code>DATE</code>
+values carry a time, and two sales on the same day at different times
+would otherwise create two rows for one date and break the join later.
+That gave me 24 customers, 15 products and 63 distinct dates.</p>
+<figure><img loading="lazy" src="../assets/writing/p2_dimension_counts.png"
+alt="Row counts: DIM_CUSTOMER 24, DIM_PRODUCT 15, DIM_DATE 63" ><figcaption>Row counts: DIM_CUSTOMER 24, DIM_PRODUCT 15, DIM_DATE 63</figcaption></figure>
+<h2 id="step-3-swap-business-keys-for-surrogate-keys">Step 3: swap
+business keys for surrogate keys</h2>
+<p>The fact table is built in two moves. First a temporary, denormalized
+staging table holds the sales with their original business keys and the
+derived quantity:</p>
+<pre class="sql"><code>CREATE TABLE TEMP_SALES_FACT AS
+SELECT SALES_ID, ORDER_ID, PRODUCT_ID, CUSTOMER_ID,
+       TRUNC(SALES_DATE) AS SALES_DATE,
+       UNIT_PRICE,
+       ROUND(TOTAL_AMOUNT / NULLIF(UNIT_PRICE, 0), 2) AS QUANTITY,
+       TOTAL_AMOUNT
+FROM PUR_SALES;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p2_temp_fact.png"
+alt="Staging rows, including the fractional quantities from part 1" ><figcaption>Staging rows, including the fractional quantities from part 1</figcaption></figure>
+<p>Then each business key is looked up in its dimension and replaced by
+the surrogate key:</p>
+<pre class="sql"><code>INSERT INTO FACT_SALES
+    (CUSTOMER_SK, PRODUCT_SK, DATE_SK, ORDER_ID, UNIT_PRICE, QUANTITY, TOTAL_AMOUNT)
+SELECT dc.CUSTOMER_SK, dp.PRODUCT_SK, dd.DATE_SK,
+       tsf.ORDER_ID, tsf.UNIT_PRICE, tsf.QUANTITY, tsf.TOTAL_AMOUNT
+FROM TEMP_SALES_FACT tsf
+JOIN DIM_CUSTOMER dc ON tsf.CUSTOMER_ID = dc.CUSTOMER_ID
+JOIN DIM_PRODUCT  dp ON tsf.PRODUCT_ID  = dp.PRODUCT_ID
+JOIN DIM_DATE     dd ON tsf.SALES_DATE  = dd.SALES_DATE;</code></pre>
+<p>Finally, foreign keys from the fact table to each dimension are added
+with <code>ALTER TABLE</code>, so the database itself refuses any fact
+that points to a customer, product or date that does not exist. That is
+referential integrity doing quiet work in the background.</p>
+<p>Notice that the staging table carried the fractional quantities from
+part 1 straight into the warehouse. A warehouse does not fix bad source
+data by itself. It faithfully preserves whatever you load, which is why
+the audit has to happen first.</p>
+<figure><img loading="lazy" src="../assets/writing/d4_etl_flow.png"
+alt="The ETL flow I followed, from source tables to the star schema" ><figcaption>The ETL flow I followed, from source tables to the star schema</figcaption></figure>
+<h2 id="step-4-reconcile-or-it-did-not-happen">Step 4: reconcile, or it
+did not happen</h2>
+<p>This is the step I now consider the most important, and the one most
+tutorials skip. A warehouse is only useful if people trust that it tells
+the same story as the source. I checked three things.</p>
+<p><strong>Same number of rows.</strong> <code>FACT_SALES</code> and
+<code>PUR_SALES</code> both have 103 rows, so no sale was lost by an
+inner join and none was duplicated.</p>
+<p><strong>Same total.</strong> Both sum to $138,549.50.</p>
+<pre class="sql"><code>SELECT &#39;PUR_SALES&#39; AS TABLE_NAME, ROUND(SUM(TOTAL_AMOUNT), 2) AS TOTAL_AMOUNT
+FROM PUR_SALES
+UNION ALL
+SELECT &#39;FACT_SALES&#39;, ROUND(SUM(TOTAL_AMOUNT), 2)
+FROM FACT_SALES;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p2_total_reconcile.png"
+alt="Both totals are 138,549.50" ><figcaption>Both totals are 138,549.50</figcaption></figure>
+<p><strong>No orphaned facts.</strong> Zero rows with a missing
+surrogate key.</p>
+<figure><img loading="lazy" src="../assets/writing/p2_missing_keys.png"
+alt="Zero fact rows with a missing surrogate key" ><figcaption>Zero fact rows with a missing surrogate key</figcaption></figure>
+<p>Then came the interesting one. I computed MIDWEST revenue twice: once
+from the source with the plain filter <code>REGION = 'MIDWEST'</code>,
+and once from the warehouse.</p>
+<pre class="sql"><code>SELECT &#39;SOURCE&#39; AS DATA_SOURCE, ROUND(SUM(s.TOTAL_AMOUNT), 2) AS MIDWEST_REVENUE
+FROM PUR_SALES s
+JOIN PUR_CUSTOMER c ON s.CUSTOMER_ID = c.CUSTOMER_ID
+WHERE c.REGION = &#39;MIDWEST&#39;
+UNION ALL
+SELECT &#39;WAREHOUSE&#39;, ROUND(SUM(fs.TOTAL_AMOUNT), 2)
+FROM FACT_SALES fs
+JOIN DIM_CUSTOMER dc ON fs.CUSTOMER_SK = dc.CUSTOMER_SK
+WHERE dc.REGION = &#39;MIDWEST&#39;;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p2_midwest_source_vs_warehouse.png"
+alt="Source 17,172.50 versus warehouse 50,755" ><figcaption>Source 17,172.50 versus warehouse 50,755</figcaption></figure>
+<p>The source said $17,172.50. The warehouse said $50,755.00. A
+difference of $33,582.50 looks alarming until you remember part 1: two
+Midwest customers were stored as <code>' MIDWEST'</code> and
+<code>'Midwest'</code>, and one of them is among the company's biggest
+buyers. The source query silently dropped them. The warehouse, which
+standardized the region during the load, counted them. <strong>The
+overall totals match and the regional totals differ, which is exactly
+what a successful cleaning step should produce.</strong> Being able to
+explain a difference to the dollar is what turns "the numbers don't
+match" into "here is why the warehouse is more correct."</p>
+<h2 id="how-this-connects-to-our-group-project">How this connects to our
+group project</h2>
+<p>My team applied the same thinking to the FAA National Wildlife Strike
+Database, a public dataset of bird and wildlife collisions with
+aircraft. We designed a normalized Oracle database for the records and a
+proposed star schema around a strike fact table for analysis. Our
+biggest design lesson came from the date: our first model stored
+incident time inside the date entity, which broke the moment two strikes
+happened on the same day at different times. Time moved to the strike
+record and the date dimension stayed one row per day, the same reason I
+used <code>TRUNC</code> above.</p>
+<h2 id="takeaways">Takeaways</h2>
+<ul>
+<li>Write the grain in one sentence before writing any SQL.</li>
+<li>Use surrogate keys so the warehouse can survive changing business
+keys and keep history.</li>
+<li>Clean during the load, but audit before it, because the warehouse
+preserves whatever you give it.</li>
+<li>Reconcile row counts, totals and missing keys every time, and be
+able to explain every difference.</li>
+</ul>
+<p>In <strong>part 3</strong> I leave Oracle for Spark, where the
+database no longer checks your data types for you, and a column of
+revenue figures made Huawei look bigger than Walmart.</p>
+<hr />
+<p><em>References for this post are collected at the end of part
+4.</em></p>
+
+    </div>
+    <nav class="post-nav" aria-label="Series navigation"><a class="post-nav-link" href="01-the-query-ran-the-answer-was-wrong.html"><span>Previous</span>The Query Ran. The Answer Was Wrong.</a><a class="post-nav-link next" href="03-schema-on-read-why-spark-thought-huawei-outsold-walmart.html"><span>Next</span>Schema on Read: Why Spark Thought Huawei Outsold Walmart</a></nav>
+    <p class="post-back"><a href="../writing.html">All posts in this series</a></p>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Esteban Añez Velarde</h3>
+        <p>Finance and business analytics professional. I turn complex financial and operational data into clear, practical decisions.</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../writing.html">Writing</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/esteban-anez/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/EstebanAnez" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:estebana.velarde@gmail.com">Email</a></li>
+          <li><a href="../assets/documents/Esteban-Anez-Resume.pdf" download>Download resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="copyright-year">2026</span> Esteban Añez Velarde</span>
+      <span>Built with HTML, CSS, and JavaScript</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

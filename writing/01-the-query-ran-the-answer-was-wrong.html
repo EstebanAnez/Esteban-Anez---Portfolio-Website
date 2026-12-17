@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Query Ran. The Answer Was Wrong. | Esteban Añez Velarde</title>
+  <meta name="description" content="Auditing data quality with SQL, and the $5,400 a join counted twice">
+  <meta name="author" content="Esteban Añez Velarde">
+  <meta name="keywords" content="finance analyst, business analytics, risk analysis, data visualization, investment analysis, procurement, supply chain, University of Kansas, portfolio">
+  <meta name="theme-color" content="#f6f7fa">
+  <link rel="canonical" href="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/writing/01-the-query-ran-the-answer-was-wrong.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Query Ran. The Answer Was Wrong.">
+  <meta property="og:description" content="Auditing data quality with SQL, and the $5,400 a join counted twice">
+  <meta property="og:url" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/writing/01-the-query-ran-the-answer-was-wrong.html">
+  <meta property="og:image" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/assets/writing/d2_fan_out.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Esteban Añez Velarde | Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Query Ran. The Answer Was Wrong.">
+  <meta name="twitter:description" content="Auditing data quality with SQL, and the $5,400 a join counted twice">
+  <meta name="twitter:image" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/assets/writing/d2_fan_out.png">
+
+  <!-- Icons & manifest -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/writing.css">
+
+  <!-- Apply saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('eav-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="../index.html">
+      <img src="../assets/images/logo.png" alt="" width="47" height="47">
+      <span class="brand-name">Esteban Añez<span class="brand-sub">Finance and analytics</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../writing.html" aria-current="page">Writing</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-sm nav-resume-btn" href="../assets/documents/Esteban-Anez-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg> Resume</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="nav-burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article class="section post">
+  <div class="container post-container">
+    <header class="post-header">
+      <p class="eyebrow">Part 1 of 4 · Data quality and SQL</p>
+      <h1>The Query Ran. The Answer Was Wrong.</h1>
+      <p class="post-subtitle">Auditing data quality with SQL, and the $5,400 a join counted twice</p>
+      <p class="post-meta">Esteban Añez Velarde · December 2026 · 6 min read · <a href="https://github.com/EstebanAnez/bsan726-enterprise-data-management" target="_blank" rel="noopener">Code on GitHub</a></p>
+    </header>
+    <div class="post-body">
+<p>This fall I took a graduate class on enterprise data management. We
+profiled messy datasets, designed databases, wrote a lot of SQL in
+Oracle, built a small data warehouse, loaded a trade network into Neo4j
+and ran Spark in Google Colab. I am writing four short posts about what
+stuck with me, using my own work as the examples.</p>
+<p>If I had to keep only one lesson from the whole semester, it would be
+this one: <strong>a query that runs without an error is not the same as
+a query that is right.</strong> Oracle will happily return a clean,
+confident number that is wrong. This first post is about how I learned
+to catch that.</p>
+<h2 id="profile-before-you-trust">Profile before you trust</h2>
+<p>Before writing any analysis, we profiled our data. Profiling just
+means looking at what is actually in each column instead of what the
+column name promises. A few checks do most of the work:</p>
+<ul>
+<li><strong>Completeness:</strong> how many values are missing or
+blank?</li>
+<li><strong>Uniqueness:</strong> does a column that should identify a
+row really have one distinct value per row?</li>
+<li><strong>Valid values:</strong> does a category column contain only
+the categories you expect, spelled one way?</li>
+<li><strong>Consistency with the source:</strong> do totals in your
+result add back up to the totals in the raw table?</li>
+</ul>
+<p>When profiling finds a problem, the fix usually falls into one of
+three buckets. <strong>Parsing</strong> pulls pieces out of messy text
+(a ZIP code out of a full address). <strong>Correction</strong> fixes
+values that are wrong or missing. <strong>Standardization</strong> makes
+the same thing look the same everywhere (KS, Kansas and ks become KS).
+Naming the bucket helps, because each one has a different owner in a
+business. Marketing can confirm what "MIDWEST" should look like, but
+only Finance can confirm whether a price is a typo.</p>
+<figure><img loading="lazy" src="../assets/writing/d1_cleaning_buckets.png"
+alt="Three kinds of data cleaning: parsing, correction and standardization" ><figcaption>Three kinds of data cleaning: parsing, correction and standardization</figcaption></figure>
+<h2 id="example-1-seven-customers-but-sql-found-five">Example 1: seven
+customers, but SQL found five</h2>
+<p>We worked with a small practice database for an electronics retailer:
+customers, products, sales, salespeople and commissions. Marketing
+believed seven customers lived in the MIDWEST region. A simple count
+disagreed:</p>
+<pre class="sql"><code>SELECT COUNT(*) AS MIDWEST_COUNT
+FROM PUR_CUSTOMER
+WHERE REGION = &#39;MIDWEST&#39;;</code></pre>
+<p>That returned 5. The data was not lying, it just was not stored the
+way the query assumed. To see the problem I wrapped each stored value in
+brackets, which makes invisible spaces visible, and grouped everything
+that looks like MIDWEST once you ignore case and spacing:</p>
+<pre class="sql"><code>SELECT &#39;[&#39; || REGION || &#39;]&#39; AS STORED_REGION,
+       COUNT(*) AS CUSTOMER_COUNT
+FROM PUR_CUSTOMER
+WHERE UPPER(TRIM(REGION)) = &#39;MIDWEST&#39;
+GROUP BY REGION
+ORDER BY REGION;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p1_region_brackets.png"
+alt="Result: one value with a leading space, five clean values and one in mixed case" ><figcaption>Result: one value with a leading space, five clean values and one in mixed case</figcaption></figure>
+<p>There it was: one customer stored as <code>[ MIDWEST]</code> with a
+leading space and one stored as <code>[Midwest]</code> in mixed case.
+Two ways to fix it, and they are not the same decision:</p>
+<ol type="1">
+<li><strong>Fix the query and leave the data alone:</strong> filter on
+<code>UPPER(TRIM(REGION)) = 'MIDWEST'</code>. This returns 7 right away
+and changes nothing in the source.</li>
+<li><strong>Fix the data:</strong> standardize the stored values so
+every future query works.</li>
+</ol>
+<pre class="sql"><code>UPDATE PUR_CUSTOMER
+SET REGION = &#39;MIDWEST&#39;
+WHERE UPPER(TRIM(REGION)) = &#39;MIDWEST&#39;
+  AND REGION &lt;&gt; &#39;MIDWEST&#39;;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p1_midwest_fixed_count.png"
+alt="After the update, the original simple query returns 7" ><figcaption>After the update, the original simple query returns 7</figcaption></figure>
+<p>The first option is a patch, the second is a cure. In a real company
+I would do the first one today and ask the data owner for permission to
+do the second, because changing source data affects every report built
+on it. This exact problem came back later in the semester when I built a
+warehouse on the same data, which is the subject of part 2.</p>
+<h2 id="the-mistake-a-join-that-counted-5400-twice">The mistake: a join
+that counted $5,400 twice</h2>
+<p>This is the example that changed how I write SQL.</p>
+<p>A sales director wanted total sales handled by each manager's team. A
+GenAI tool suggested this query, and it looks perfectly reasonable:</p>
+<pre class="sql"><code>SELECT sp.MANAGER, SUM(s.TOTAL_AMOUNT) AS TEAM_SALES
+FROM PUR_SALES s
+JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID
+JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID
+GROUP BY sp.MANAGER;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p1_genai_team_sales.png"
+alt="GenAI&#39;s team totals: John 49,166.25, Greg 44,059.50, Jane 50,723.75" ><figcaption>GenAI&#39;s team totals: John 49,166.25, Greg 44,059.50, Jane 50,723.75</figcaption></figure>
+<p>It ran in milliseconds and returned three tidy numbers. The habit
+that saved me was simple: <strong>check the parts against the
+whole.</strong> The three team totals add up to $143,949.50. The
+company's total sales, straight from the sales table, is
+$138,549.50.</p>
+<figure><img loading="lazy" src="../assets/writing/p1_company_total.png"
+alt="Company total from PUR_SALES: 138,549.50" ><figcaption>Company total from PUR_SALES: 138,549.50</figcaption></figure>
+<p>The teams had "sold" $5,400 more than the company did. That is
+impossible, so the query was wrong.</p>
+<p>The reason is the join. A sale can involve more than one salesperson,
+so the sales contact table can hold two rows for the same sale. When you
+join sales to that table, the sale row is copied once per salesperson,
+and <code>SUM</code> adds the copied amount twice. Engineers call this
+<strong>join fan out</strong>: joining across a one to many relationship
+multiplies the rows on the "one" side.</p>
+<figure><img loading="lazy" src="../assets/writing/d2_fan_out.png"
+alt="How join fan out duplicates a sale" ><figcaption>How join fan out duplicates a sale</figcaption></figure>
+<p>To find the guilty rows I counted how many times each sale appeared
+per manager:</p>
+<pre class="sql"><code>SELECT s.SALES_ID, sp.MANAGER, s.TOTAL_AMOUNT,
+       COUNT(*) AS TIMES_COUNTED
+FROM PUR_SALES s
+JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID
+JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID
+GROUP BY s.SALES_ID, sp.MANAGER, s.TOTAL_AMOUNT
+HAVING COUNT(*) &gt; 1
+ORDER BY s.SALES_ID;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p1_times_counted.png"
+alt="Three sales, each counted twice: 2,160 + 2,160 + 1,080 = 5,400" ><figcaption>Three sales, each counted twice: 2,160 + 2,160 + 1,080 = 5,400</figcaption></figure>
+<p>Three sales each had two salespeople reporting to the same manager.
+Their amounts, 2,160 plus 2,160 plus 1,080, add up to exactly the $5,400
+gap. The fix is to keep one row per manager and sale
+<strong>before</strong> summing:</p>
+<pre class="sql"><code>WITH MANAGER_SALES AS (
+    SELECT DISTINCT sp.MANAGER, s.SALES_ID, s.TOTAL_AMOUNT
+    FROM PUR_SALES s
+    JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID
+    JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID
+)
+SELECT MANAGER,
+       SUM(TOTAL_AMOUNT) AS TEAM_SALES,
+       SUM(SUM(TOTAL_AMOUNT)) OVER () AS CORRECTED_TOTAL
+FROM MANAGER_SALES
+GROUP BY MANAGER
+ORDER BY MANAGER;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p1_corrected_team_sales.png"
+alt="Corrected team totals now add up to 138,549.50" ><figcaption>Corrected team totals now add up to 138,549.50</figcaption></figure>
+<p>The window function in the last column is a small trick I like: it
+prints the grand total next to every team, so the proof that the numbers
+reconcile sits right inside the result.</p>
+<p>The same pattern showed up again on a different database, where GenAI
+counted how many restaurants each customer had ordered from with
+<code>COUNT(o.RNUM)</code>. That counts order rows, not restaurants. One
+customer showed 10 restaurants when his orders came from only 4.
+<code>COUNT(DISTINCT o.RNUM)</code> fixed it. Different tables, same
+lesson: <strong>ask what one row represents after every
+join.</strong></p>
+<p>I also have a mistake of my own to own up to. On that restaurant
+question I explained the <code>COUNT(DISTINCT ...)</code> fix in words,
+ran it, and moved on without pasting the corrected query into my write
+up. My professor took a point off with a short comment asking where the
+query was. It was a fair hit. In a real job, a fix that lives only in my
+head cannot be reviewed, rerun or trusted by anyone else. Now I treat
+"show the code that produced the number" as part of the answer, not
+decoration.</p>
+<h2 id="other-things-the-audit-turned-up">Other things the audit turned
+up</h2>
+<p>Once I started looking, the same small database had more
+surprises:</p>
+<ul>
+<li>A product listed at $15 with a standard cost of $100. Before
+"fixing" it, I would ask Pricing and Finance whether it is a typo or a
+deliberate clearance price.</li>
+<li>Four sales where total amount divided by unit price is not a whole
+number (for example 1,607.50 / 800 = 2.01 units). The table has no
+quantity column, so the implied quantity is the only way to notice.
+Billing would need to check the original invoices for discounts.</li>
+</ul>
+<pre class="sql"><code>SELECT SALES_ID, UNIT_PRICE, TOTAL_AMOUNT,
+       ROUND(TOTAL_AMOUNT / NULLIF(UNIT_PRICE, 0), 2) AS IMPLIED_QUANTITY
+FROM PUR_SALES
+WHERE UNIT_PRICE &lt;&gt; 0
+  AND MOD(TOTAL_AMOUNT, UNIT_PRICE) &lt;&gt; 0
+ORDER BY SALES_ID;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p1_implied_quantity.png"
+alt="Four sales with fractional implied quantities" ><figcaption>Four sales with fractional implied quantities</figcaption></figure>
+<h2 id="what-i-do-differently-now">What I do differently now</h2>
+<ul>
+<li>I run one reconciliation check before I trust any aggregate: parts
+against the whole, or row counts before and after a join.</li>
+<li>I say out loud what one row means after every join.</li>
+<li>I compare text values with <code>UPPER(TRIM(...))</code> until I
+have proof the column is clean.</li>
+<li>I treat GenAI SQL like a confident intern's first draft. It is often
+close, and close is exactly what makes it dangerous.</li>
+</ul>
+<p>In <strong>part 2</strong>, I take this same messy data and build a
+star schema warehouse on top of it, and the MIDWEST problem shows up
+again, this time as a $33,582.50 difference that turned out to be the
+warehouse doing its job.</p>
+<hr />
+<p><em>The database in this post is a small practice dataset from class,
+not real customer data. Queries are my own work from the
+course.</em></p>
+
+    </div>
+    <nav class="post-nav" aria-label="Series navigation"><a class="post-nav-link next" href="02-from-transactions-to-a-star-schema.html"><span>Next</span>From Transactions to a Star Schema</a></nav>
+    <p class="post-back"><a href="../writing.html">All posts in this series</a></p>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Esteban Añez Velarde</h3>
+        <p>Finance and business analytics professional. I turn complex financial and operational data into clear, practical decisions.</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../writing.html">Writing</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/esteban-anez/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/EstebanAnez" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:estebana.velarde@gmail.com">Email</a></li>
+          <li><a href="../assets/documents/Esteban-Anez-Resume.pdf" download>Download resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="copyright-year">2026</span> Esteban Añez Velarde</span>
+      <span>Built with HTML, CSS, and JavaScript</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

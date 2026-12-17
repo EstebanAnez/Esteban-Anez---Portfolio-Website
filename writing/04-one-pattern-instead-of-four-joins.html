@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Pattern Instead of Four Joins | Esteban Añez Velarde</title>
+  <meta name="description" content="Graph databases with Neo4j, and a query that returned zero instead of an error">
+  <meta name="author" content="Esteban Añez Velarde">
+  <meta name="keywords" content="finance analyst, business analytics, risk analysis, data visualization, investment analysis, procurement, supply chain, University of Kansas, portfolio">
+  <meta name="theme-color" content="#f6f7fa">
+  <link rel="canonical" href="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/writing/04-one-pattern-instead-of-four-joins.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One Pattern Instead of Four Joins">
+  <meta property="og:description" content="Graph databases with Neo4j, and a query that returned zero instead of an error">
+  <meta property="og:url" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/writing/04-one-pattern-instead-of-four-joins.html">
+  <meta property="og:image" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/assets/writing/d8_pattern_vs_joins.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Esteban Añez Velarde | Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One Pattern Instead of Four Joins">
+  <meta name="twitter:description" content="Graph databases with Neo4j, and a query that returned zero instead of an error">
+  <meta name="twitter:image" content="https://estebananez.github.io/Esteban-Anez---Portfolio-Website/assets/writing/d8_pattern_vs_joins.png">
+
+  <!-- Icons & manifest -->
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/writing.css">
+
+  <!-- Apply saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('eav-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="../index.html">
+      <img src="../assets/images/logo.png" alt="" width="47" height="47">
+      <span class="brand-name">Esteban Añez<span class="brand-sub">Finance and analytics</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../writing.html" aria-current="page">Writing</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../resume.html">Resume</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-outline btn-sm nav-resume-btn" href="../assets/documents/Esteban-Anez-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg> Resume</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="nav-burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article class="section post">
+  <div class="container post-container">
+    <header class="post-header">
+      <p class="eyebrow">Part 4 of 4 · Graph databases</p>
+      <h1>One Pattern Instead of Four Joins</h1>
+      <p class="post-subtitle">Graph databases with Neo4j, and a query that returned zero instead of an error</p>
+      <p class="post-meta">Esteban Añez Velarde · December 2026 · 6 min read · <a href="https://github.com/EstebanAnez/bsan726-enterprise-data-management" target="_blank" rel="noopener">Code on GitHub</a></p>
+    </header>
+    <div class="post-body">
+<p>The first three posts were about tables: auditing them in <a
+href="01-the-query-ran-the-answer-was-wrong.html">part 1</a>, turning them
+into a star schema in <a
+href="02-from-transactions-to-a-star-schema.html">part 2</a>, and querying
+raw files with Spark in <a
+href="03-schema-on-read-why-spark-thought-huawei-outsold-walmart.html">part
+3</a>. This last one is about data where the relationships are the main
+event.</p>
+<h2 id="when-relationships-are-the-data">When relationships are the
+data</h2>
+<p>In a relational database, a relationship is something you rebuild at
+query time. Foreign keys tell you which columns match, and every
+<code>JOIN</code> asks the database to find matching rows, often through
+an index. For "who bought product X", that is fine. For "which suppliers
+of my suppliers also supply my competitors", the joins pile up and every
+hop costs more.</p>
+<p>A <strong>graph database</strong> stores relationships directly. Data
+is a <strong>property graph</strong>:</p>
+<ul>
+<li><strong>Nodes</strong> are the things (a country, a customer, a
+product), with labels and properties.</li>
+<li><strong>Relationships</strong> connect two nodes, have a direction
+and a type, and can carry their own properties.</li>
+</ul>
+<p>Each node knows its neighbors, so following a relationship is a
+cheap, local step no matter how big the graph gets. That makes graphs a
+great fit for networks: fraud rings, supply chains, recommendations, and
+trade.</p>
+<figure><img loading="lazy" src="../assets/writing/d7_tables_vs_graph.png"
+alt="The same data as tables and as a graph" ><figcaption>The same data as tables and as a graph</figcaption></figure>
+<p>Graphs are not a replacement for everything. For big aggregate
+reports over all the data, like "total sales by quarter", a warehouse is
+still the right tool. The pattern we discussed in class is to keep a
+relational database for transactions, a warehouse for analysis, and add
+a graph where the questions are about connections.</p>
+<h2 id="the-international-trade-network">The international trade
+network</h2>
+<p>We loaded a 2017 international trade dataset from MIT's Observatory
+of Economic Complexity into a Neo4j sandbox. Every country is a node,
+and every exporting country points to each importing country with a
+<code>TRADE</code> relationship that carries the export and import
+values.</p>
+<pre class="cypher"><code>LOAD CSV WITH HEADERS FROM &#39;&lt;country file URL&gt;&#39; AS row
+WITH row WHERE row.Id IS NOT NULL
+MERGE (c:Country {ID: row.Id})
+SET c.Country = row.Country,
+    c.Continent = row.Continent,
+    c.Population = toInteger(row.Population);
+
+LOAD CSV WITH HEADERS FROM &#39;&lt;trade file URL&gt;&#39; AS row
+MATCH (c1:Country {ID: row.Source})
+MATCH (c2:Country {ID: row.Target})
+CREATE (c1)-[:TRADE {YearOfTrade: toInteger(row.Year),
+                     TotalExportValue: toFloat(row.export_val),
+                     TotalImportValue: toFloat(row.import_val)}]-&gt;(c2);</code></pre>
+<p>The result was 242 country nodes and 54,928 trade relationships. Just
+like the warehouse in part 2, I checked both counts against the source
+files before running anything else.</p>
+<h2 id="one-question-two-languages">One question, two languages</h2>
+<p>Here is the question that made graphs click for me: <strong>which
+South American countries import from both Brazil and
+Argentina?</strong></p>
+<p>In Cypher, Neo4j's query language, you draw the shape you are looking
+for:</p>
+<pre class="cypher"><code>MATCH (brazil:Country {Country: &#39;Brazil&#39;})-[:TRADE]-&gt;(c:Country)
+      &lt;-[:TRADE]-(argentina:Country {Country: &#39;Argentina&#39;})
+WHERE c.Continent = &#39;South America&#39;
+RETURN DISTINCT c.Country AS Country
+ORDER BY Country;</code></pre>
+<p>Read it out loud and it is almost English: Brazil trades to a
+country, and Argentina trades to that same country. The answer is nine
+countries: Bolivia, Chile, Colombia, Ecuador, Guyana, Paraguay, Peru,
+Suriname and Uruguay.</p>
+<figure><img loading="lazy" src="../assets/writing/p4_brazil_argentina.png"
+alt="Nine South American countries import from both Brazil and Argentina" ><figcaption>Nine South American countries import from both Brazil and Argentina</figcaption></figure>
+<p>Now the same question in SQL, if the data lived in a
+<code>COUNTRY</code> table and a <code>TRADE</code> table where each row
+goes from exporter to importer:</p>
+<pre class="sql"><code>SELECT DISTINCT c.Country
+FROM COUNTRY c
+JOIN TRADE   t1 ON c.ID = t1.Target
+JOIN COUNTRY b  ON t1.Source = b.ID
+JOIN TRADE   t2 ON c.ID = t2.Target
+JOIN COUNTRY a  ON t2.Source = a.ID
+WHERE c.Continent = &#39;South America&#39;
+  AND b.Country = &#39;Brazil&#39;
+  AND a.Country = &#39;Argentina&#39;
+ORDER BY c.Country;</code></pre>
+<p>Four joins, three copies of the country table and two copies of the
+trade table, all to express "two arrows pointing at the same node." The
+Cypher pattern replaces the entire <code>FROM</code>, <code>JOIN</code>
+and <code>ON</code> section. <code>WHERE</code> filters in both
+languages, and <code>RETURN</code> plays the role of
+<code>SELECT</code>. Add a third or fourth hop and the SQL keeps growing
+while the Cypher pattern just gets one arrow longer.</p>
+<figure><img loading="lazy" src="../assets/writing/d8_pattern_vs_joins.png"
+alt="Two arrows in Cypher become four joins in SQL" ><figcaption>Two arrows in Cypher become four joins in SQL</figcaption></figure>
+<h2 id="the-mistake-zero-is-not-an-error">The mistake: zero is not an
+error</h2>
+<p>The graph had its own version of the lesson from parts 1 and 3. Asked
+how many countries buy from the United States, a GenAI tool produced
+this query:</p>
+<pre class="cypher"><code>MATCH (c1:Country)-[r:TRADE]-&gt;(c2:Country)
+WHERE c1.name = &#39;United States&#39;
+RETURN count(DISTINCT c2.name);</code></pre>
+<p>It ran without complaint and returned <strong>0</strong>. The United
+States trades with almost everyone, so zero was obviously wrong, but
+notice that nothing failed.</p>
+<p>The cause is the property name. Our nodes store the name in a
+property called <code>Country</code>, not <code>name</code>. Neo4j does
+not have a fixed table schema the way Oracle does. Asking for a property
+a node does not have simply returns <code>null</code>, and
+<code>null = 'United States'</code> is never true, so every row is
+filtered out. In Oracle, a misspelled column name stops the query with
+an error. In Neo4j, it quietly changes the answer.</p>
+<p>I found it the same way you check a schema anywhere: by asking the
+database what it actually contains.</p>
+<pre class="cypher"><code>CALL db.propertyKeys();</code></pre>
+<p>The list showed <code>Country</code>, <code>Continent</code>,
+<code>Population</code>, <code>ID</code> and the trade value properties,
+and no <code>name</code>. With the right key the query works:</p>
+<pre class="cypher"><code>MATCH (c1:Country)-[r:TRADE]-&gt;(c2:Country)
+WHERE c1.Country = &#39;United States&#39;
+RETURN count(DISTINCT c2.Country) AS Number_of_countries;</code></pre>
+<figure><img loading="lazy" src="../assets/writing/p4_us_importers.png"
+alt="210 countries import from the United States" ><figcaption>210 countries import from the United States</figcaption></figure>
+<p>The answer is 210 countries.</p>
+<p>While exploring, I also wrote a query averaging total imports per
+country by continent. Europe came out on top at about $820 billion per
+country, and at the bottom of the list sat a continent simply labeled
+<strong>"America"</strong>, separate from North America, South America
+and Central America.</p>
+<figure><img loading="lazy" src="../assets/writing/p4_continent_imports.png"
+alt="Average imports by continent, including an unexpected &#39;America&#39; label" ><figcaption>Average imports by continent, including an unexpected &#39;America&#39; label</figcaption></figure>
+<p>That is a labeling issue in the source data, exactly like the
+<code>' MIDWEST'</code> customer in part 1. Any continent level chart
+would split a few countries away from their real region until someone
+standardizes the label. Different database, same habit: look at the
+distinct values before you trust a group by.</p>
+<h2 id="what-tied-the-four-posts-together">What tied the four posts
+together</h2>
+<p>Looking back at the semester, the technologies changed every few
+weeks, but the failure mode never did. Each time, the system gave me a
+clean, confident answer that was wrong:</p>
+<ul>
+<li>In <strong>SQL</strong>, a join fanned out and inflated team totals
+by $5,400.</li>
+<li>In the <strong>warehouse</strong>, a regional total differed from
+the source by $33,582.50 (this time because the warehouse was
+right).</li>
+<li>In <strong>Spark</strong>, text sorting put Huawei above
+Walmart.</li>
+<li>In <strong>Neo4j</strong>, a property name that did not exist
+returned zero.</li>
+</ul>
+<p>The fixes were all variations of the same few habits: know what one
+row represents, check what the schema really contains, reconcile against
+a total you trust, and never accept "it ran" as proof. Those habits
+matter more than any single tool, and I think they are most of what
+separates moving data from engineering it.</p>
+<p>If you are a student taking a class like this, my advice is simple:
+when you get an answer, spend one more minute trying to prove it wrong.
+That minute is where I learned the most.</p>
+<hr />
+<h2 id="references">References</h2>
+<p>Apache Software Foundation. (n.d.). <em>CSV files: Spark SQL data
+sources guide.</em> Apache Spark documentation. <a
+href="https://spark.apache.org/docs/latest/sql-data-sources-csv.html">https://spark.apache.org/docs/latest/sql-data-sources-csv.html</a></p>
+<p>Dean, J., &amp; Ghemawat, S. (2004). MapReduce: Simplified data
+processing on large clusters. <em>Proceedings of the 6th Symposium on
+Operating Systems Design and Implementation (OSDI).</em> <a
+href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/">https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/</a></p>
+<p>Federal Aviation Administration. (n.d.). <em>FAA Wildlife Strike
+Database.</em> <a
+href="https://wildlife.faa.gov/home">https://wildlife.faa.gov/home</a></p>
+<p>Hoffer, J. A., Ramesh, V., &amp; Topi, H. (2016). <em>Modern database
+management</em> (12th ed.). Pearson.</p>
+<p>Kimball Group. (n.d.). <em>Dimensional modeling techniques.</em> <a
+href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/</a></p>
+<p>Kimball, R., &amp; Ross, M. (2013). <em>The data warehouse toolkit:
+The definitive guide to dimensional modeling</em> (3rd ed.). Wiley.</p>
+<p>Neo4j. (n.d.). <em>Cypher manual.</em> <a
+href="https://neo4j.com/docs/cypher-manual/current/">https://neo4j.com/docs/cypher-manual/current/</a></p>
+<p>Observatory of Economic Complexity. (n.d.). <em>The Observatory of
+Economic Complexity.</em> <a
+href="https://oec.world/">https://oec.world/</a></p>
+<p>Oracle. (n.d.). <em>CREATE TABLE (identity columns).</em> Oracle
+Database SQL Language Reference. <a
+href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html">https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html</a></p>
+<p>Zaharia, M., Chowdhury, M., Das, T., Dave, A., Ma, J., McCauley, M.,
+Franklin, M. J., Shenker, S., &amp; Stoica, I. (2012). Resilient
+distributed datasets: A fault-tolerant abstraction for in-memory cluster
+computing. <em>Proceedings of the 9th USENIX Symposium on Networked
+Systems Design and Implementation (NSDI).</em> <a
+href="https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia">https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia</a></p>
+<p><em>Code for all four posts is in my GitHub repository: <a
+href="https://github.com/EstebanAnez/bsan726-enterprise-data-management">github.com/EstebanAnez/bsan726-enterprise-data-management</a>.</em></p>
+
+    </div>
+    <nav class="post-nav" aria-label="Series navigation"><a class="post-nav-link" href="03-schema-on-read-why-spark-thought-huawei-outsold-walmart.html"><span>Previous</span>Schema on Read: Why Spark Thought Huawei Outsold Walmart</a></nav>
+    <p class="post-back"><a href="../writing.html">All posts in this series</a></p>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Esteban Añez Velarde</h3>
+        <p>Finance and business analytics professional. I turn complex financial and operational data into clear, practical decisions.</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../writing.html">Writing</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/esteban-anez/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/EstebanAnez" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:estebana.velarde@gmail.com">Email</a></li>
+          <li><a href="../assets/documents/Esteban-Anez-Resume.pdf" download>Download resume</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="copyright-year">2026</span> Esteban Añez Velarde</span>
+      <span>Built with HTML, CSS, and JavaScript</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
