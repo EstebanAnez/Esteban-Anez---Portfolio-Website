@@ -144,19 +144,7 @@ strikes</h2>
 which my group also used for our class project: 155,465 reports of
 aircraft colliding with birds and other wildlife from 2016 through 2025.
 In Colab, the whole exploration takes a handful of lines:</p>
-<pre class="python"><code>faa = spark.read.csv(&quot;FAA2025.csv&quot;, header=True, inferSchema=True)
-
-faa.describe(&quot;INCIDENT_YEAR&quot;, &quot;HEIGHT&quot;, &quot;SPEED&quot;, &quot;DISTANCE&quot;).show()
-faa.groupBy(&quot;TIME_OF_DAY&quot;).count().orderBy(&quot;count&quot;, ascending=False).show()
-
-faa.createOrReplaceTempView(&quot;FAA_Strikes&quot;)
-spark.sql(&quot;&quot;&quot;
-    SELECT STATE, COUNT(*) AS Total_Strikes
-    FROM FAA_Strikes
-    WHERE STATE IS NOT NULL
-    GROUP BY STATE
-    ORDER BY Total_Strikes DESC
-&quot;&quot;&quot;).show(10)</code></pre>
+<pre class="python"><code>faa = spark.read.csv(&quot;FAA2025.csv&quot;, header=True, inferSchema=True)<br><br>faa.describe(&quot;INCIDENT_YEAR&quot;, &quot;HEIGHT&quot;, &quot;SPEED&quot;, &quot;DISTANCE&quot;).show()<br>faa.groupBy(&quot;TIME_OF_DAY&quot;).count().orderBy(&quot;count&quot;, ascending=False).show()<br><br>faa.createOrReplaceTempView(&quot;FAA_Strikes&quot;)<br>spark.sql(&quot;&quot;&quot;<br>    SELECT STATE, COUNT(*) AS Total_Strikes<br>    FROM FAA_Strikes<br>    WHERE STATE IS NOT NULL<br>    GROUP BY STATE<br>    ORDER BY Total_Strikes DESC<br>&quot;&quot;&quot;).show(10)</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p3_describe_groupby.png"
 alt="describe() and the TIME_OF_DAY counts" ><figcaption>describe() and the TIME_OF_DAY counts</figcaption></figure>
 <p>Two things jumped out. First, the biggest "time of day" group is
@@ -182,15 +170,7 @@ text</h2>
 <p>We also used the Fortune Global 500 list for 2024. If you read it the
 simplest way, with only <code>header=True</code>, Spark does not guess
 types at all. Every column comes in as a string:</p>
-<pre class="python"><code>fortune = spark.read.csv(fortune_file, header=True)
-fortune.printSchema()          # RevenueMil: string
-fortune.createOrReplaceTempView(&quot;FortuneCompanies&quot;)
-
-spark.sql(&quot;&quot;&quot;
-    SELECT Company, RevenueMil
-    FROM FortuneCompanies
-    ORDER BY RevenueMil DESC
-&quot;&quot;&quot;).show(5)</code></pre>
+<pre class="python"><code>fortune = spark.read.csv(fortune_file, header=True)<br>fortune.printSchema()          # RevenueMil: string<br>fortune.createOrReplaceTempView(&quot;FortuneCompanies&quot;)<br><br>spark.sql(&quot;&quot;&quot;<br>    SELECT Company, RevenueMil<br>    FROM FortuneCompanies<br>    ORDER BY RevenueMil DESC<br>&quot;&quot;&quot;).show(5)</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p3_string_sort.png"
 alt="Sorted as text, Huawei, Societe Generale and Bosch come first" ><figcaption>Sorted as text, Huawei, Societe Generale and Bosch come first</figcaption></figure>
 <p>Walmart has the highest revenue on the list, about $648 billion. It
@@ -211,12 +191,7 @@ with <code>inferSchema=True</code>, Spark correctly turns
 a string. Spark can only infer a number if the value looks like one, and
 <code>$648,125</code> contains a dollar sign and a comma. The real fix
 is to clean the text and then cast it:</p>
-<pre class="python"><code>spark.sql(&quot;&quot;&quot;
-    SELECT Company,
-           CAST(REPLACE(REPLACE(RevenueMil, &#39;$&#39;, &#39;&#39;), &#39;,&#39;, &#39;&#39;) AS DOUBLE) AS RevenueMil
-    FROM FortuneCompanies
-    ORDER BY RevenueMil DESC
-&quot;&quot;&quot;).show(5)</code></pre>
+<pre class="python"><code>spark.sql(&quot;&quot;&quot;<br>    SELECT Company,<br>           CAST(REPLACE(REPLACE(RevenueMil, &#39;$&#39;, &#39;&#39;), &#39;,&#39;, &#39;&#39;) AS DOUBLE) AS RevenueMil<br>    FROM FortuneCompanies<br>    ORDER BY RevenueMil DESC<br>&quot;&quot;&quot;).show(5)</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p3_cast_sort.png"
 alt="After the cast: Walmart, Amazon, State Grid, Saudi Aramco, Sinopec Group" ><figcaption>After the cast: Walmart, Amazon, State Grid, Saudi Aramco, Sinopec Group</figcaption></figure>
 <p>Now Walmart leads, followed by Amazon, State Grid, Saudi Aramco and

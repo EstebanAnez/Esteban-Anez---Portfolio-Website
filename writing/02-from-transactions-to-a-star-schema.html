@@ -183,42 +183,13 @@ if the business key is the primary key.</p>
 <p>The load is also where the cleaning from part 1 finally becomes
 permanent. I combined first and last name into one column and
 standardized the region on the way in:</p>
-<pre class="sql"><code>CREATE TABLE DIM_CUSTOMER (
-    CUSTOMER_SK   NUMBER GENERATED ALWAYS AS IDENTITY,
-    CUSTOMER_ID   NUMBER NOT NULL,
-    CUSTOMER_NAME VARCHAR2(101),
-    ADDRESS       VARCHAR2(80),
-    CITY          VARCHAR2(40),
-    COUNTRY       VARCHAR2(50),
-    DATE_ADDED    DATE,
-    REGION        VARCHAR2(10),
-    EMAIL         VARCHAR2(100),
-    CONSTRAINT DIM_CUSTOMER_PK PRIMARY KEY (CUSTOMER_SK),
-    CONSTRAINT DIM_CUSTOMER_NK UNIQUE (CUSTOMER_ID)
-);
-
-INSERT INTO DIM_CUSTOMER
-    (CUSTOMER_ID, CUSTOMER_NAME, ADDRESS, CITY, COUNTRY, DATE_ADDED, REGION, EMAIL)
-SELECT CUSTOMER_ID,
-       TRIM(FIRST_NAME || &#39; &#39; || LAST_NAME),
-       ADDRESS, CITY, COUNTRY, DATE_ADDED,
-       UPPER(TRIM(REGION)),
-       EMAIL
-FROM PUR_CUSTOMER;</code></pre>
+<pre class="sql"><code>CREATE TABLE DIM_CUSTOMER (<br>    CUSTOMER_SK   NUMBER GENERATED ALWAYS AS IDENTITY,<br>    CUSTOMER_ID   NUMBER NOT NULL,<br>    CUSTOMER_NAME VARCHAR2(101),<br>    ADDRESS       VARCHAR2(80),<br>    CITY          VARCHAR2(40),<br>    COUNTRY       VARCHAR2(50),<br>    DATE_ADDED    DATE,<br>    REGION        VARCHAR2(10),<br>    EMAIL         VARCHAR2(100),<br>    CONSTRAINT DIM_CUSTOMER_PK PRIMARY KEY (CUSTOMER_SK),<br>    CONSTRAINT DIM_CUSTOMER_NK UNIQUE (CUSTOMER_ID)<br>);<br><br>INSERT INTO DIM_CUSTOMER<br>    (CUSTOMER_ID, CUSTOMER_NAME, ADDRESS, CITY, COUNTRY, DATE_ADDED, REGION, EMAIL)<br>SELECT CUSTOMER_ID,<br>       TRIM(FIRST_NAME || &#39; &#39; || LAST_NAME),<br>       ADDRESS, CITY, COUNTRY, DATE_ADDED,<br>       UPPER(TRIM(REGION)),<br>       EMAIL<br>FROM PUR_CUSTOMER;</code></pre>
 <p>The unique constraint on <code>CUSTOMER_ID</code> is a small guard I
 added: it guarantees the business key maps to exactly one current row,
 which the fact load depends on.</p>
 <p>The date dimension is built from the distinct sales dates, with the
 calendar attributes analysts actually filter on:</p>
-<pre class="sql"><code>INSERT INTO DIM_DATE (SALES_DATE, DAY_OF_WEEK, MONTH_NAME, QUARTER_NAME, SALES_YEAR)
-SELECT DISTINCT
-       TRUNC(SALES_DATE),
-       TRIM(TO_CHAR(SALES_DATE, &#39;DAY&#39;,   &#39;NLS_DATE_LANGUAGE=ENGLISH&#39;)),
-       TRIM(TO_CHAR(SALES_DATE, &#39;MONTH&#39;, &#39;NLS_DATE_LANGUAGE=ENGLISH&#39;)),
-       &#39;Q&#39; || TO_CHAR(SALES_DATE, &#39;Q&#39;),
-       EXTRACT(YEAR FROM SALES_DATE)
-FROM PUR_SALES
-WHERE SALES_DATE IS NOT NULL;</code></pre>
+<pre class="sql"><code>INSERT INTO DIM_DATE (SALES_DATE, DAY_OF_WEEK, MONTH_NAME, QUARTER_NAME, SALES_YEAR)<br>SELECT DISTINCT<br>       TRUNC(SALES_DATE),<br>       TRIM(TO_CHAR(SALES_DATE, &#39;DAY&#39;,   &#39;NLS_DATE_LANGUAGE=ENGLISH&#39;)),<br>       TRIM(TO_CHAR(SALES_DATE, &#39;MONTH&#39;, &#39;NLS_DATE_LANGUAGE=ENGLISH&#39;)),<br>       &#39;Q&#39; || TO_CHAR(SALES_DATE, &#39;Q&#39;),<br>       EXTRACT(YEAR FROM SALES_DATE)<br>FROM PUR_SALES<br>WHERE SALES_DATE IS NOT NULL;</code></pre>
 <p><code>TRUNC</code> is there on purpose. Oracle <code>DATE</code>
 values carry a time, and two sales on the same day at different times
 would otherwise create two rows for one date and break the join later.
@@ -230,25 +201,12 @@ business keys for surrogate keys</h2>
 <p>The fact table is built in two moves. First a temporary, denormalized
 staging table holds the sales with their original business keys and the
 derived quantity:</p>
-<pre class="sql"><code>CREATE TABLE TEMP_SALES_FACT AS
-SELECT SALES_ID, ORDER_ID, PRODUCT_ID, CUSTOMER_ID,
-       TRUNC(SALES_DATE) AS SALES_DATE,
-       UNIT_PRICE,
-       ROUND(TOTAL_AMOUNT / NULLIF(UNIT_PRICE, 0), 2) AS QUANTITY,
-       TOTAL_AMOUNT
-FROM PUR_SALES;</code></pre>
+<pre class="sql"><code>CREATE TABLE TEMP_SALES_FACT AS<br>SELECT SALES_ID, ORDER_ID, PRODUCT_ID, CUSTOMER_ID,<br>       TRUNC(SALES_DATE) AS SALES_DATE,<br>       UNIT_PRICE,<br>       ROUND(TOTAL_AMOUNT / NULLIF(UNIT_PRICE, 0), 2) AS QUANTITY,<br>       TOTAL_AMOUNT<br>FROM PUR_SALES;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p2_temp_fact.png"
 alt="Staging rows, including the fractional quantities from part 1" ><figcaption>Staging rows, including the fractional quantities from part 1</figcaption></figure>
 <p>Then each business key is looked up in its dimension and replaced by
 the surrogate key:</p>
-<pre class="sql"><code>INSERT INTO FACT_SALES
-    (CUSTOMER_SK, PRODUCT_SK, DATE_SK, ORDER_ID, UNIT_PRICE, QUANTITY, TOTAL_AMOUNT)
-SELECT dc.CUSTOMER_SK, dp.PRODUCT_SK, dd.DATE_SK,
-       tsf.ORDER_ID, tsf.UNIT_PRICE, tsf.QUANTITY, tsf.TOTAL_AMOUNT
-FROM TEMP_SALES_FACT tsf
-JOIN DIM_CUSTOMER dc ON tsf.CUSTOMER_ID = dc.CUSTOMER_ID
-JOIN DIM_PRODUCT  dp ON tsf.PRODUCT_ID  = dp.PRODUCT_ID
-JOIN DIM_DATE     dd ON tsf.SALES_DATE  = dd.SALES_DATE;</code></pre>
+<pre class="sql"><code>INSERT INTO FACT_SALES<br>    (CUSTOMER_SK, PRODUCT_SK, DATE_SK, ORDER_ID, UNIT_PRICE, QUANTITY, TOTAL_AMOUNT)<br>SELECT dc.CUSTOMER_SK, dp.PRODUCT_SK, dd.DATE_SK,<br>       tsf.ORDER_ID, tsf.UNIT_PRICE, tsf.QUANTITY, tsf.TOTAL_AMOUNT<br>FROM TEMP_SALES_FACT tsf<br>JOIN DIM_CUSTOMER dc ON tsf.CUSTOMER_ID = dc.CUSTOMER_ID<br>JOIN DIM_PRODUCT  dp ON tsf.PRODUCT_ID  = dp.PRODUCT_ID<br>JOIN DIM_DATE     dd ON tsf.SALES_DATE  = dd.SALES_DATE;</code></pre>
 <p>Finally, foreign keys from the fact table to each dimension are added
 with <code>ALTER TABLE</code>, so the database itself refuses any fact
 that points to a customer, product or date that does not exist. That is
@@ -268,11 +226,7 @@ the same story as the source. I checked three things.</p>
 <code>PUR_SALES</code> both have 103 rows, so no sale was lost by an
 inner join and none was duplicated.</p>
 <p><strong>Same total.</strong> Both sum to $138,549.50.</p>
-<pre class="sql"><code>SELECT &#39;PUR_SALES&#39; AS TABLE_NAME, ROUND(SUM(TOTAL_AMOUNT), 2) AS TOTAL_AMOUNT
-FROM PUR_SALES
-UNION ALL
-SELECT &#39;FACT_SALES&#39;, ROUND(SUM(TOTAL_AMOUNT), 2)
-FROM FACT_SALES;</code></pre>
+<pre class="sql"><code>SELECT &#39;PUR_SALES&#39; AS TABLE_NAME, ROUND(SUM(TOTAL_AMOUNT), 2) AS TOTAL_AMOUNT<br>FROM PUR_SALES<br>UNION ALL<br>SELECT &#39;FACT_SALES&#39;, ROUND(SUM(TOTAL_AMOUNT), 2)<br>FROM FACT_SALES;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p2_total_reconcile.png"
 alt="Both totals are 138,549.50" ><figcaption>Both totals are 138,549.50</figcaption></figure>
 <p><strong>No orphaned facts.</strong> Zero rows with a missing
@@ -282,15 +236,7 @@ alt="Zero fact rows with a missing surrogate key" ><figcaption>Zero fact rows wi
 <p>Then came the interesting one. I computed MIDWEST revenue twice: once
 from the source with the plain filter <code>REGION = 'MIDWEST'</code>,
 and once from the warehouse.</p>
-<pre class="sql"><code>SELECT &#39;SOURCE&#39; AS DATA_SOURCE, ROUND(SUM(s.TOTAL_AMOUNT), 2) AS MIDWEST_REVENUE
-FROM PUR_SALES s
-JOIN PUR_CUSTOMER c ON s.CUSTOMER_ID = c.CUSTOMER_ID
-WHERE c.REGION = &#39;MIDWEST&#39;
-UNION ALL
-SELECT &#39;WAREHOUSE&#39;, ROUND(SUM(fs.TOTAL_AMOUNT), 2)
-FROM FACT_SALES fs
-JOIN DIM_CUSTOMER dc ON fs.CUSTOMER_SK = dc.CUSTOMER_SK
-WHERE dc.REGION = &#39;MIDWEST&#39;;</code></pre>
+<pre class="sql"><code>SELECT &#39;SOURCE&#39; AS DATA_SOURCE, ROUND(SUM(s.TOTAL_AMOUNT), 2) AS MIDWEST_REVENUE<br>FROM PUR_SALES s<br>JOIN PUR_CUSTOMER c ON s.CUSTOMER_ID = c.CUSTOMER_ID<br>WHERE c.REGION = &#39;MIDWEST&#39;<br>UNION ALL<br>SELECT &#39;WAREHOUSE&#39;, ROUND(SUM(fs.TOTAL_AMOUNT), 2)<br>FROM FACT_SALES fs<br>JOIN DIM_CUSTOMER dc ON fs.CUSTOMER_SK = dc.CUSTOMER_SK<br>WHERE dc.REGION = &#39;MIDWEST&#39;;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p2_midwest_source_vs_warehouse.png"
 alt="Source 17,172.50 versus warehouse 50,755" ><figcaption>Source 17,172.50 versus warehouse 50,755</figcaption></figure>
 <p>The source said $17,172.50. The warehouse said $50,755.00. A

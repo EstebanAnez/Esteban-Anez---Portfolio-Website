@@ -126,19 +126,12 @@ customers, but SQL found five</h2>
 customers, products, sales, salespeople and commissions. Marketing
 believed seven customers lived in the MIDWEST region. A simple count
 disagreed:</p>
-<pre class="sql"><code>SELECT COUNT(*) AS MIDWEST_COUNT
-FROM PUR_CUSTOMER
-WHERE REGION = &#39;MIDWEST&#39;;</code></pre>
+<pre class="sql"><code>SELECT COUNT(*) AS MIDWEST_COUNT<br>FROM PUR_CUSTOMER<br>WHERE REGION = &#39;MIDWEST&#39;;</code></pre>
 <p>That returned 5. The data was not lying, it just was not stored the
 way the query assumed. To see the problem I wrapped each stored value in
 brackets, which makes invisible spaces visible, and grouped everything
 that looks like MIDWEST once you ignore case and spacing:</p>
-<pre class="sql"><code>SELECT &#39;[&#39; || REGION || &#39;]&#39; AS STORED_REGION,
-       COUNT(*) AS CUSTOMER_COUNT
-FROM PUR_CUSTOMER
-WHERE UPPER(TRIM(REGION)) = &#39;MIDWEST&#39;
-GROUP BY REGION
-ORDER BY REGION;</code></pre>
+<pre class="sql"><code>SELECT &#39;[&#39; || REGION || &#39;]&#39; AS STORED_REGION,<br>       COUNT(*) AS CUSTOMER_COUNT<br>FROM PUR_CUSTOMER<br>WHERE UPPER(TRIM(REGION)) = &#39;MIDWEST&#39;<br>GROUP BY REGION<br>ORDER BY REGION;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p1_region_brackets.png"
 alt="Result: one value with a leading space, five clean values and one in mixed case" ><figcaption>Result: one value with a leading space, five clean values and one in mixed case</figcaption></figure>
 <p>There it was: one customer stored as <code>[ MIDWEST]</code> with a
@@ -151,10 +144,7 @@ and changes nothing in the source.</li>
 <li><strong>Fix the data:</strong> standardize the stored values so
 every future query works.</li>
 </ol>
-<pre class="sql"><code>UPDATE PUR_CUSTOMER
-SET REGION = &#39;MIDWEST&#39;
-WHERE UPPER(TRIM(REGION)) = &#39;MIDWEST&#39;
-  AND REGION &lt;&gt; &#39;MIDWEST&#39;;</code></pre>
+<pre class="sql"><code>UPDATE PUR_CUSTOMER<br>SET REGION = &#39;MIDWEST&#39;<br>WHERE UPPER(TRIM(REGION)) = &#39;MIDWEST&#39;<br>  AND REGION &lt;&gt; &#39;MIDWEST&#39;;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p1_midwest_fixed_count.png"
 alt="After the update, the original simple query returns 7" ><figcaption>After the update, the original simple query returns 7</figcaption></figure>
 <p>The first option is a patch, the second is a cure. In a real company
@@ -167,11 +157,7 @@ that counted $5,400 twice</h2>
 <p>This is the example that changed how I write SQL.</p>
 <p>A sales director wanted total sales handled by each manager's team. A
 GenAI tool suggested this query, and it looks perfectly reasonable:</p>
-<pre class="sql"><code>SELECT sp.MANAGER, SUM(s.TOTAL_AMOUNT) AS TEAM_SALES
-FROM PUR_SALES s
-JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID
-JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID
-GROUP BY sp.MANAGER;</code></pre>
+<pre class="sql"><code>SELECT sp.MANAGER, SUM(s.TOTAL_AMOUNT) AS TEAM_SALES<br>FROM PUR_SALES s<br>JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID<br>JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID<br>GROUP BY sp.MANAGER;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p1_genai_team_sales.png"
 alt="GenAI&#39;s team totals: John 49,166.25, Greg 44,059.50, Jane 50,723.75" ><figcaption>GenAI&#39;s team totals: John 49,166.25, Greg 44,059.50, Jane 50,723.75</figcaption></figure>
 <p>It ran in milliseconds and returned three tidy numbers. The habit
@@ -193,32 +179,14 @@ multiplies the rows on the "one" side.</p>
 alt="How join fan out duplicates a sale" ><figcaption>How join fan out duplicates a sale</figcaption></figure>
 <p>To find the guilty rows I counted how many times each sale appeared
 per manager:</p>
-<pre class="sql"><code>SELECT s.SALES_ID, sp.MANAGER, s.TOTAL_AMOUNT,
-       COUNT(*) AS TIMES_COUNTED
-FROM PUR_SALES s
-JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID
-JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID
-GROUP BY s.SALES_ID, sp.MANAGER, s.TOTAL_AMOUNT
-HAVING COUNT(*) &gt; 1
-ORDER BY s.SALES_ID;</code></pre>
+<pre class="sql"><code>SELECT s.SALES_ID, sp.MANAGER, s.TOTAL_AMOUNT,<br>       COUNT(*) AS TIMES_COUNTED<br>FROM PUR_SALES s<br>JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID<br>JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID<br>GROUP BY s.SALES_ID, sp.MANAGER, s.TOTAL_AMOUNT<br>HAVING COUNT(*) &gt; 1<br>ORDER BY s.SALES_ID;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p1_times_counted.png"
 alt="Three sales, each counted twice: 2,160 + 2,160 + 1,080 = 5,400" ><figcaption>Three sales, each counted twice: 2,160 + 2,160 + 1,080 = 5,400</figcaption></figure>
 <p>Three sales each had two salespeople reporting to the same manager.
 Their amounts, 2,160 plus 2,160 plus 1,080, add up to exactly the $5,400
 gap. The fix is to keep one row per manager and sale
 <strong>before</strong> summing:</p>
-<pre class="sql"><code>WITH MANAGER_SALES AS (
-    SELECT DISTINCT sp.MANAGER, s.SALES_ID, s.TOTAL_AMOUNT
-    FROM PUR_SALES s
-    JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID
-    JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID
-)
-SELECT MANAGER,
-       SUM(TOTAL_AMOUNT) AS TEAM_SALES,
-       SUM(SUM(TOTAL_AMOUNT)) OVER () AS CORRECTED_TOTAL
-FROM MANAGER_SALES
-GROUP BY MANAGER
-ORDER BY MANAGER;</code></pre>
+<pre class="sql"><code>WITH MANAGER_SALES AS (<br>    SELECT DISTINCT sp.MANAGER, s.SALES_ID, s.TOTAL_AMOUNT<br>    FROM PUR_SALES s<br>    JOIN PUR_SALES_CONTACT sc ON s.SALES_ID = sc.SALES_ID<br>    JOIN PUR_SALESPERSON sp ON sc.SALESPERSON_ID = sp.SALESPERSON_ID<br>)<br>SELECT MANAGER,<br>       SUM(TOTAL_AMOUNT) AS TEAM_SALES,<br>       SUM(SUM(TOTAL_AMOUNT)) OVER () AS CORRECTED_TOTAL<br>FROM MANAGER_SALES<br>GROUP BY MANAGER<br>ORDER BY MANAGER;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p1_corrected_team_sales.png"
 alt="Corrected team totals now add up to 138,549.50" ><figcaption>Corrected team totals now add up to 138,549.50</figcaption></figure>
 <p>The window function in the last column is a small trick I like: it
@@ -252,12 +220,7 @@ number (for example 1,607.50 / 800 = 2.01 units). The table has no
 quantity column, so the implied quantity is the only way to notice.
 Billing would need to check the original invoices for discounts.</li>
 </ul>
-<pre class="sql"><code>SELECT SALES_ID, UNIT_PRICE, TOTAL_AMOUNT,
-       ROUND(TOTAL_AMOUNT / NULLIF(UNIT_PRICE, 0), 2) AS IMPLIED_QUANTITY
-FROM PUR_SALES
-WHERE UNIT_PRICE &lt;&gt; 0
-  AND MOD(TOTAL_AMOUNT, UNIT_PRICE) &lt;&gt; 0
-ORDER BY SALES_ID;</code></pre>
+<pre class="sql"><code>SELECT SALES_ID, UNIT_PRICE, TOTAL_AMOUNT,<br>       ROUND(TOTAL_AMOUNT / NULLIF(UNIT_PRICE, 0), 2) AS IMPLIED_QUANTITY<br>FROM PUR_SALES<br>WHERE UNIT_PRICE &lt;&gt; 0<br>  AND MOD(TOTAL_AMOUNT, UNIT_PRICE) &lt;&gt; 0<br>ORDER BY SALES_ID;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p1_implied_quantity.png"
 alt="Four sales with fractional implied quantities" ><figcaption>Four sales with fractional implied quantities</figcaption></figure>
 <h2 id="what-i-do-differently-now">What I do differently now</h2>

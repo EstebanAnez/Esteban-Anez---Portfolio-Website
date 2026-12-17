@@ -128,19 +128,7 @@ of Economic Complexity into a Neo4j sandbox. Every country is a node,
 and every exporting country points to each importing country with a
 <code>TRADE</code> relationship that carries the export and import
 values.</p>
-<pre class="cypher"><code>LOAD CSV WITH HEADERS FROM &#39;&lt;country file URL&gt;&#39; AS row
-WITH row WHERE row.Id IS NOT NULL
-MERGE (c:Country {ID: row.Id})
-SET c.Country = row.Country,
-    c.Continent = row.Continent,
-    c.Population = toInteger(row.Population);
-
-LOAD CSV WITH HEADERS FROM &#39;&lt;trade file URL&gt;&#39; AS row
-MATCH (c1:Country {ID: row.Source})
-MATCH (c2:Country {ID: row.Target})
-CREATE (c1)-[:TRADE {YearOfTrade: toInteger(row.Year),
-                     TotalExportValue: toFloat(row.export_val),
-                     TotalImportValue: toFloat(row.import_val)}]-&gt;(c2);</code></pre>
+<pre class="cypher"><code>LOAD CSV WITH HEADERS FROM &#39;&lt;country file URL&gt;&#39; AS row<br>WITH row WHERE row.Id IS NOT NULL<br>MERGE (c:Country {ID: row.Id})<br>SET c.Country = row.Country,<br>    c.Continent = row.Continent,<br>    c.Population = toInteger(row.Population);<br><br>LOAD CSV WITH HEADERS FROM &#39;&lt;trade file URL&gt;&#39; AS row<br>MATCH (c1:Country {ID: row.Source})<br>MATCH (c2:Country {ID: row.Target})<br>CREATE (c1)-[:TRADE {YearOfTrade: toInteger(row.Year),<br>                     TotalExportValue: toFloat(row.export_val),<br>                     TotalImportValue: toFloat(row.import_val)}]-&gt;(c2);</code></pre>
 <p>The result was 242 country nodes and 54,928 trade relationships. Just
 like the warehouse in part 2, I checked both counts against the source
 files before running anything else.</p>
@@ -150,11 +138,7 @@ South American countries import from both Brazil and
 Argentina?</strong></p>
 <p>In Cypher, Neo4j's query language, you draw the shape you are looking
 for:</p>
-<pre class="cypher"><code>MATCH (brazil:Country {Country: &#39;Brazil&#39;})-[:TRADE]-&gt;(c:Country)
-      &lt;-[:TRADE]-(argentina:Country {Country: &#39;Argentina&#39;})
-WHERE c.Continent = &#39;South America&#39;
-RETURN DISTINCT c.Country AS Country
-ORDER BY Country;</code></pre>
+<pre class="cypher"><code>MATCH (brazil:Country {Country: &#39;Brazil&#39;})-[:TRADE]-&gt;(c:Country)<br>      &lt;-[:TRADE]-(argentina:Country {Country: &#39;Argentina&#39;})<br>WHERE c.Continent = &#39;South America&#39;<br>RETURN DISTINCT c.Country AS Country<br>ORDER BY Country;</code></pre>
 <p>Read it out loud and it is almost English: Brazil trades to a
 country, and Argentina trades to that same country. The answer is nine
 countries: Bolivia, Chile, Colombia, Ecuador, Guyana, Paraguay, Peru,
@@ -164,16 +148,7 @@ alt="Nine South American countries import from both Brazil and Argentina" ><figc
 <p>Now the same question in SQL, if the data lived in a
 <code>COUNTRY</code> table and a <code>TRADE</code> table where each row
 goes from exporter to importer:</p>
-<pre class="sql"><code>SELECT DISTINCT c.Country
-FROM COUNTRY c
-JOIN TRADE   t1 ON c.ID = t1.Target
-JOIN COUNTRY b  ON t1.Source = b.ID
-JOIN TRADE   t2 ON c.ID = t2.Target
-JOIN COUNTRY a  ON t2.Source = a.ID
-WHERE c.Continent = &#39;South America&#39;
-  AND b.Country = &#39;Brazil&#39;
-  AND a.Country = &#39;Argentina&#39;
-ORDER BY c.Country;</code></pre>
+<pre class="sql"><code>SELECT DISTINCT c.Country<br>FROM COUNTRY c<br>JOIN TRADE   t1 ON c.ID = t1.Target<br>JOIN COUNTRY b  ON t1.Source = b.ID<br>JOIN TRADE   t2 ON c.ID = t2.Target<br>JOIN COUNTRY a  ON t2.Source = a.ID<br>WHERE c.Continent = &#39;South America&#39;<br>  AND b.Country = &#39;Brazil&#39;<br>  AND a.Country = &#39;Argentina&#39;<br>ORDER BY c.Country;</code></pre>
 <p>Four joins, three copies of the country table and two copies of the
 trade table, all to express "two arrows pointing at the same node." The
 Cypher pattern replaces the entire <code>FROM</code>, <code>JOIN</code>
@@ -188,9 +163,7 @@ error</h2>
 <p>The graph had its own version of the lesson from parts 1 and 3. Asked
 how many countries buy from the United States, a GenAI tool produced
 this query:</p>
-<pre class="cypher"><code>MATCH (c1:Country)-[r:TRADE]-&gt;(c2:Country)
-WHERE c1.name = &#39;United States&#39;
-RETURN count(DISTINCT c2.name);</code></pre>
+<pre class="cypher"><code>MATCH (c1:Country)-[r:TRADE]-&gt;(c2:Country)<br>WHERE c1.name = &#39;United States&#39;<br>RETURN count(DISTINCT c2.name);</code></pre>
 <p>It ran without complaint and returned <strong>0</strong>. The United
 States trades with almost everyone, so zero was obviously wrong, but
 notice that nothing failed.</p>
@@ -207,9 +180,7 @@ database what it actually contains.</p>
 <p>The list showed <code>Country</code>, <code>Continent</code>,
 <code>Population</code>, <code>ID</code> and the trade value properties,
 and no <code>name</code>. With the right key the query works:</p>
-<pre class="cypher"><code>MATCH (c1:Country)-[r:TRADE]-&gt;(c2:Country)
-WHERE c1.Country = &#39;United States&#39;
-RETURN count(DISTINCT c2.Country) AS Number_of_countries;</code></pre>
+<pre class="cypher"><code>MATCH (c1:Country)-[r:TRADE]-&gt;(c2:Country)<br>WHERE c1.Country = &#39;United States&#39;<br>RETURN count(DISTINCT c2.Country) AS Number_of_countries;</code></pre>
 <figure><img loading="lazy" src="../assets/writing/p4_us_importers.png"
 alt="210 countries import from the United States" ><figcaption>210 countries import from the United States</figcaption></figure>
 <p>The answer is 210 countries.</p>
