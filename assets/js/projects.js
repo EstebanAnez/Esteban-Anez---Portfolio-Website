@@ -68,7 +68,7 @@ var portfolioData = {
       category: 'Blockchain & AI',
       date: 'December 2026',
       organization: 'KU Blockchain Institute (KUBI) Accelerator capstone',
-      context: 'Cohort capstone, built with Ameya',
+      context: 'Cohort capstone with Ameya; I led the build',
       problem:
         'A fake "we changed our wallet" email or a lookalike address copied from history can send an irreversible payout to a scammer. Researchers have counted about 270 million address poisoning attacks on Ethereum and BSC.',
       objective:
@@ -80,7 +80,7 @@ var portfolioData = {
         'Tested it with 434 unit and integration tests, browser accessibility checks and a frozen evaluation set'
       ],
       tools: ['Next.js', 'TypeScript', 'viem', 'wagmi', 'Base Sepolia', 'EIP-712', 'Vitest', 'Playwright', 'Vercel'],
-      skills: ['Payments risk', 'Product design', 'Full stack development', 'Teamwork'],
+      skills: ['Payments risk', 'Product design', 'Full stack development', 'Team leadership'],
       results: [
         '3rd place, KU Blockchain Institute Accelerator capstone (December 2026)',
         'Live testnet prototype with a public demo and an API for payout tools'
@@ -143,7 +143,7 @@ var portfolioData = {
       category: 'Blockchain & AI',
       date: 'November 2026',
       organization: 'University Blockchain Conference 2026 Hackathon, UT Austin',
-      context: 'Hackathon project with Riya Kesavan and Aditya Kulkarni',
+      context: 'Hackathon project with Riya Kesavan and Aditya Kulkarni; I led the build',
       problem:
         'Reusing a ten second clip legally means finding every rights holder, agreeing on a price and paying each one separately, so most clips are either used without permission or not used at all.',
       objective:
@@ -156,7 +156,7 @@ var portfolioData = {
         'Built a Grok ops agent that reads the sales feed, emails payout notes and daily reports, and reviews submissions against listing rules'
       ],
       tools: ['Solidity', 'Next.js', 'TypeScript', 'Circle (Arc, USDC, passkeys)', 'QuickNode Streams', 'Supabase', 'ElevenLabs', 'Grok', 'Vercel'],
-      skills: ['Smart contract development', 'Full stack development', 'Payments product design', 'Teamwork'],
+      skills: ['Smart contract development', 'Full stack development', 'Payments product design', 'Team leadership'],
       results: [
         'Deployed live on Arc testnet with real onchain purchases and three way payment splits settling in about a second',
         'Submitted to the Consumer Apps and Best Use of Arc tracks plus QuickNode, ElevenLabs and Grok bounties'
