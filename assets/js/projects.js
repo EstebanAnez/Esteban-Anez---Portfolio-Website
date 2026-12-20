@@ -20,13 +20,13 @@ var portfolioData = {
       summary:
         'A native Android app for the Solana Seeker that checks a dollar offer against a fair rate from live CoinGecko data, then watches Solana while you get paid and catches fake tokens and short payments.',
       description:
-        'In Bolivia and across Latin America, people protect their savings by buying dollars from strangers in WhatsApp groups, and more of those deals now settle in USDT. The scams are simple: a token named "Tether USD" that is not real USDT, or a payment that arrives short. Testigo ("witness" in Spanish) sits in the middle of the deal. It reads an offer pasted or shared from a chat, judges the rate against CoinGecko data and local exchanges, shows a Solana Pay QR for the exact amount, verifies the payment on chain by mint, owner and amount, and anchors a receipt that both sides sign. I built it solo for the CoinGecko and Superteam Long Tail hackathon, Seeker Mobile Apps track.',
+        'In Bolivia and across Latin America, people protect their savings by buying dollars from strangers in WhatsApp groups, and more of those deals now settle in USDT. The scams are simple: a token named "Tether USD" that is not real USDT, or a payment that arrives short. Testigo ("witness" in Spanish) sits in the middle of the deal. It reads an offer pasted or shared from a chat, judges the rate against CoinGecko data and local exchanges, shows a Solana Pay QR for the exact amount, verifies the payment on chain by mint, owner and amount, and anchors a receipt that both sides sign. It was built for the CoinGecko and Superteam Long Tail hackathon, Seeker Mobile Apps track.',
       image: 'assets/projects/testigo.png',
       imageAlt: 'Testigo: fake USDT caught, shown on a phone payment request screen',
       category: 'Blockchain & AI',
       date: 'December 2026',
       organization: 'Long Tail Hackathon by CoinGecko and Superteam, Seeker Mobile Apps track',
-      context: 'Solo build in four days; results announced December 22, 2026',
+      context: 'Built in four days; results announced December 22, 2026',
       problem:
         'People trading dollars person to person cannot easily tell whether a rate is fair, whether the token they received is real USDT, or whether the full amount arrived before they hand over cash.',
       objective:
@@ -40,7 +40,7 @@ var portfolioData = {
         'Shipped a signed release APK with a judge mode, 276 app tests and 85 proxy tests running in CI'
       ],
       tools: ['React Native', 'Expo', 'TypeScript', 'Solana Kit', 'Solana Pay', 'Mobile Wallet Adapter', 'CoinGecko API', 'Hono', 'Vercel'],
-      skills: ['Mobile app development', 'Payments product design', 'Fraud detection', 'Solo product delivery'],
+      skills: ['Mobile app development', 'Payments product design', 'Fraud detection', 'Product delivery'],
       results: [
         'Signed release APK on GitHub that runs end to end on devnet, with live CoinGecko data',
         'Catches fake USDT and short payments from real devnet transfers and explains each verdict in plain words',
@@ -68,7 +68,7 @@ var portfolioData = {
       category: 'Blockchain & AI',
       date: 'December 2026',
       organization: 'KU Blockchain Institute (KUBI) Accelerator capstone',
-      context: 'Cohort capstone; I led the build and wrote most of the code',
+      context: 'Cohort capstone, built with Ameya',
       problem:
         'A fake "we changed our wallet" email or a lookalike address copied from history can send an irreversible payout to a scammer. Researchers have counted about 270 million address poisoning attacks on Ethereum and BSC.',
       objective:
@@ -80,7 +80,7 @@ var portfolioData = {
         'Tested it with 434 unit and integration tests, browser accessibility checks and a frozen evaluation set'
       ],
       tools: ['Next.js', 'TypeScript', 'viem', 'wagmi', 'Base Sepolia', 'EIP-712', 'Vitest', 'Playwright', 'Vercel'],
-      skills: ['Payments risk', 'Product design', 'Full stack development', 'Team leadership'],
+      skills: ['Payments risk', 'Product design', 'Full stack development', 'Teamwork'],
       results: [
         '3rd place, KU Blockchain Institute Accelerator capstone (December 2026)',
         'Live testnet prototype with a public demo and an API for payout tools'
@@ -143,7 +143,7 @@ var portfolioData = {
       category: 'Blockchain & AI',
       date: 'November 2026',
       organization: 'University Blockchain Conference 2026 Hackathon, UT Austin',
-      context: 'Three person hackathon team; I led the build end to end',
+      context: 'Hackathon project with Riya Kesavan and Aditya Kulkarni',
       problem:
         'Reusing a ten second clip legally means finding every rights holder, agreeing on a price and paying each one separately, so most clips are either used without permission or not used at all.',
       objective:
@@ -156,7 +156,7 @@ var portfolioData = {
         'Built a Grok ops agent that reads the sales feed, emails payout notes and daily reports, and reviews submissions against listing rules'
       ],
       tools: ['Solidity', 'Next.js', 'TypeScript', 'Circle (Arc, USDC, passkeys)', 'QuickNode Streams', 'Supabase', 'ElevenLabs', 'Grok', 'Vercel'],
-      skills: ['Smart contract development', 'Full stack development', 'Payments product design', 'Team leadership'],
+      skills: ['Smart contract development', 'Full stack development', 'Payments product design', 'Teamwork'],
       results: [
         'Deployed live on Arc testnet with real onchain purchases and three way payment splits settling in about a second',
         'Submitted to the Consumer Apps and Best Use of Arc tracks plus QuickNode, ElevenLabs and Grok bounties'
@@ -221,7 +221,7 @@ var portfolioData = {
       category: 'Business Analytics',
       date: '2026',
       organization: 'Independent project',
-      context: 'Personal portfolio project, designed, built, and deployed end to end',
+      context: 'Personal portfolio project',
       problem:
         'Basic equity research requires jumping between separate sources for prices, fundamentals, filings context, and news, which slows down early stage analysis.',
       objective:
@@ -297,7 +297,7 @@ var portfolioData = {
       category: 'Machine Learning',
       date: 'December 2026',
       organization: 'BSAN 750, University of Kansas School of Business',
-      context: 'Team of four; I wrote the most commits',
+      context: 'Team project with Ben, Mason and Chase',
       problem:
         'A model score like "34% chance of cancellation" does not tell a manager whether the data can be trusted, why the model said it, or what a wrong call costs.',
       objective:
@@ -367,7 +367,7 @@ var portfolioData = {
       summary:
         'Time series forecasting of public debt using NeuralProphet, ARIMA, and LASSO, awarded Best Poster at an international analytics competition.',
       description:
-        'For the Manhattan University International Business Analytics Competition, I built and compared forecasting models for public debt trajectories. The work benchmarked a modern neural forecasting approach (NeuralProphet) against classical ARIMA models and LASSO regularized regression, evaluating fit and interpretability, and communicated the findings through a research poster. The project was advised by Professor Karthik Srinivasan.',
+        'For the Manhattan University International Business Analytics Competition, this project compared forecasting models for public debt trajectories. It benchmarked a modern neural forecasting approach (NeuralProphet) against classical ARIMA models and LASSO regularized regression, evaluating fit and interpretability, and communicated the findings through a research poster. The project was advised by Professor Karthik Srinivasan.',
       image: 'assets/projects/debt-forecasting.png',
       imageAlt: 'Public debt forecasting card with actual and forecast lines and a Best Poster badge',
       category: 'Research',
@@ -402,7 +402,7 @@ var portfolioData = {
       summary:
         'A machine learning model that flags crime hotspots across a city grid from 110,000+ geocoded records. 1st place at the KU AIO Analytics Competition.',
       description:
-        'Using Kansas City Police Department call data, I engineered spatial and temporal features from more than 110,000 geocoded records, aggregated them into roughly 870 one kilometer grid cells, and trained a class balanced classifier to identify likely hotspots. The model reached 87% accuracy and was evaluated with cross validation, a classification report and a confusion matrix.',
+        'Using Kansas City Police Department call data, our team engineered spatial and temporal features from more than 110,000 geocoded records, aggregated them into roughly 870 one kilometer grid cells, and trained a class balanced classifier to identify likely hotspots. The model reached 87% accuracy and was evaluated with cross validation, a classification report and a confusion matrix.',
       image: 'assets/projects/crime-hotspots.png',
       imageAlt: 'Crime hotspot card showing a city grid heatmap and 87% model accuracy',
       category: 'Machine Learning',
