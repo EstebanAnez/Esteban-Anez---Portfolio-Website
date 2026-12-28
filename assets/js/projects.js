@@ -15,6 +15,68 @@
 var portfolioData = {
   projects: [
     {
+      id: 'yupana',
+      title: 'Yupana: An AI Analyst for Purchasing and Supplier Data (ForgeHacks)',
+      summary:
+        'An AI analyst for purchasing and supplier data that checks the data before it answers and shows the rows and SQL behind every number.',
+      description:
+        'Yupana is an AI analyst for purchasing and supplier data. It runs four checks on raw SAP style tables before it answers, and it shows the rows and SQL behind every number. A Verified badge appears only when the totals match the risk engine, and the results can be handed off to a Google Sheet with live formulas. I built it solo for ForgeHacks in December 2026.',
+      image: 'assets/images/projects/yupana-analyst-answer.webp',
+      imageAlt: 'Yupana answering which production orders are at risk: 5 orders, $11.9M, a Verified badge and a table with the reasons for each order',
+      category: 'Supply Chain & AI',
+      date: 'December 2026',
+      organization: 'ForgeHacks',
+      context: 'Solo build',
+      problem:
+        'An AI answer about purchasing is only as good as the data under it. When one supplier is entered twice, its spend is split and the ranking is wrong, and nobody can tell from the answer alone.',
+      objective:
+        'Check the data first, then answer in a way anyone can verify: the rows, the SQL and totals that match.',
+      process: [
+        'Ran four checks on raw SAP style tables before any question is answered',
+        'Built a risk engine that flags upcoming production orders at risk and gives readable reasons for each one',
+        'Gave the model metric definitions to work from instead of raw tables alone',
+        'Added a Verified badge that shows only when the totals match the risk engine',
+        'Built the Google Sheet hand off with live formulas and a Check tab that compares the totals',
+        'Measured accuracy and safety with a fixed set of questions, and backed the code with 1,089 tests across 175 commits'
+      ],
+      tools: ['Python', 'DuckDB', 'SQL', 'Streamlit', 'OpenAI API', 'sqlglot', 'Google Sheets API', 'Playwright', 'GitHub Actions'],
+      skills: ['Supply chain analytics', 'AI engineering', 'Data quality', 'AI evaluation'],
+      results: [
+        'Found a supplier entered twice: #11 and #13 as separate records, #4 with $45.0M once merged',
+        'Found 5 of 68 upcoming production orders at risk, worth $11.9M, each with readable reasons',
+        'With its metric definitions, the same model went from 5 of 31 (16%) on raw tables to 30.0 of 31 on average (97%) across three runs',
+        '8 of 8 on safety',
+        'The Check tab in the Google Sheet read back 178 of 178 totals matching'
+      ],
+      gallery: [
+        {
+          src: 'assets/images/projects/yupana-data-health.webp', width: 1191, height: 915,
+          alt: 'Yupana Data health page with four checks and a note that one supplier appears twice, moving from #11 and #13 to #4 once merged',
+          caption: 'Data health: four checks, and the supplier that was entered twice.'
+        },
+        {
+          src: 'assets/images/projects/yupana-supply-risk.webp', width: 1191, height: 445,
+          alt: 'Yupana Supply risk page showing 5 of 68 production orders at risk, worth $11.9M',
+          caption: 'Supply risk: 5 of 68 upcoming production orders, $11.9M.'
+        },
+        {
+          src: 'assets/images/projects/yupana-sheets-check.webp', width: 744, height: 704,
+          alt: 'Yupana Workbook ready window listing the workbook tabs, with a Verified badge and 178 of 178 totals matching',
+          caption: 'The Google Sheet hand off, with 178 of 178 totals matching.'
+        }
+      ],
+      lessons:
+        'Clear definitions matter as much as the model. The model stayed the same, and its answers went from 16% to 97% right once it knew what each metric meant.',
+      githubUrl: 'https://github.com/EstebanAnez/yupana',
+      liveUrl: 'https://yupana.streamlit.app/?tour=1',
+      videoUrl: 'https://youtu.be/wsjGqY6QA0M',
+      siteUrl: 'https://yupana-analyst.vercel.app',
+      dashboardUrl: '',
+      reportUrl: '',
+      tags: ['Supply Chain', 'AI', 'SQL', 'Python'],
+      featured: true
+    },
+    {
       id: 'testigo',
       title: 'Testigo: Witness for Person to Person Dollar Deals (Long Tail Hackathon)',
       summary:
@@ -597,6 +659,7 @@ var portfolioData = {
     if (p.liveUrl) out.push('<a class="' + cls + '" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener">Live demo</a>');
     if (p.videoUrl) out.push('<a class="' + cls + '" href="' + esc(p.videoUrl) + '" target="_blank" rel="noopener">Demo video</a>');
     if (p.githubUrl) out.push('<a class="' + cls + '" href="' + esc(p.githubUrl) + '" target="_blank" rel="noopener">GitHub</a>');
+    if (p.siteUrl) out.push('<a class="' + cls + '" href="' + esc(p.siteUrl) + '" target="_blank" rel="noopener">Project page</a>');
     if (p.dashboardUrl) out.push('<a class="' + cls + '" href="' + esc(p.dashboardUrl) + '" target="_blank" rel="noopener">Dashboard</a>');
     if (p.reportUrl) out.push('<a class="' + cls + '" href="' + esc(p.reportUrl) + '" target="_blank" rel="noopener">Report</a>');
     return out.join('');
@@ -645,6 +708,14 @@ var portfolioData = {
     );
   }
 
+  function galleryHtml(items) {
+    if (!items || !items.length) return '';
+    return items.map(function (g) {
+      return '<figure class="case-shot"><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy" width="' + esc(g.width) + '" height="' + esc(g.height) + '">' +
+        (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure>';
+    }).join('');
+  }
+
   function caseHtml(p) {
     var metaBits = [p.organization, p.context, p.date].filter(Boolean).map(esc).join(' · ');
     return (
@@ -657,6 +728,7 @@ var portfolioData = {
       caseSection('Tools & technologies', chipList(p.tools)) +
       caseSection('Key skills', chipList(p.skills, 'chip-accent')) +
       caseSection('Results', list(p.results)) +
+      caseSection('Screenshots', galleryHtml(p.gallery)) +
       caseSection('Lessons learned', p.lessons ? '<p>' + esc(p.lessons) + '</p>' : '') +
       (linkButtons(p) ? '<div class="case-links">' + linkButtons(p) + '</div>' : '')
     );
@@ -822,6 +894,10 @@ var portfolioData = {
 
     bindCaseButtons(host);
     render();
+
+    // Direct link to a case study, e.g. projects.html#yupana
+    var linked = projects.find(function (p) { return p.id === window.location.hash.slice(1); });
+    if (linked) openModal(linked, host.querySelector('.view-case[data-id="' + linked.id + '"]'));
   }
 
   document.addEventListener('DOMContentLoaded', function () {

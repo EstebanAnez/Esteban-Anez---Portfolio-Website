@@ -1411,3 +1411,18 @@ a:hover { text-decoration-color: currentColor; }
   .hero-seal { order: -1; justify-content: flex-start; }
   .seal { width: 11rem; }
 }
+
+/* Hero lane labels, proof list, case study screenshots */
+.hero-lanes { margin: 0 0 1.1rem; gap: 0.35rem; }
+.hero-lanes .chip { font-size: 0.75rem; padding: 0.25rem 0.5rem; }
+.proof-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.proof-list li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); color: var(--text-soft); }
+.proof-list strong { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; color: var(--tan); }
+.proof-tools { margin: 1.3rem 0 0; font-size: 0.86rem; color: var(--muted); max-width: none; }
+.case-shot { margin: 0 0 1.2rem; }
+.case-shot:last-child { margin-bottom: 0; }
+.case-shot img { margin-bottom: 0.4rem; }
+.case-shot figcaption { font-size: 0.88rem; color: var(--muted); }
+
+/* Let form columns shrink on narrow phones */
+.grid > *, .form-grid > * { min-width: 0; }

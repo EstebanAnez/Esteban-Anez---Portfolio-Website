@@ -56,6 +56,9 @@ All project content lives in one file: **`/assets/js/projects.js`**, inside the 
 | `lessons` | string | Key lesson or takeaway |
 | `githubUrl` | string | GitHub link (leave `''` to hide the button) |
 | `liveUrl` | string | Live demo link (leave `''` to hide) |
+| `videoUrl` | string | Demo video link (leave `''` to hide) |
+| `siteUrl` | string | Project page link (leave `''` to hide) |
+| `gallery` | array of objects | Extra case study screenshots: `src`, `width`, `height`, `alt`, `caption` |
 | `dashboardUrl` | string | Dashboard link (leave `''` to hide) |
 | `reportUrl` | string | Report or presentation link (leave `''` to hide) |
 | `tags` | array of strings | Tag filters are generated automatically |
@@ -159,7 +162,8 @@ Also replace the placeholder email/LinkedIn/GitHub links on the contact page (`c
 - **Summary**: the "Professional summary" section in `index.html` and the introduction in `about.html`.
 - **Location and availability**: the two lines marked with a comment in the hero section of `index.html` (search for "Location and availability").
 - **Contact information and social links**: already set to estebana.velarde@gmail.com, linkedin.com/in/esteban-anez, and github.com/EstebanAnez in `contact.html`, the footer of every page, `resume.html`, and `assets/js/main.js`. Edit those files if anything changes.
-- **Skills**: the "Skills overview" section in `index.html` and the fuller version in `about.html`. Both are plain HTML chip lists, edit the `<li class="chip">` items.
+- **Wins and tools**: the "Proof" section in `index.html`.
+- **Skills**: the chip lists in `about.html`, edit the `<li class="chip">` items.
 - **Role interests**: the `#role-interests` list in `about.html`.
 - **Colors**: all colors are CSS custom properties at the top of `/assets/css/styles.css` (`:root` for dark mode, `[data-theme='light']` for light mode). Change `--accent`, `--tan`, `--bg`, etc. once and the whole site updates.
 - **Typography**: font files live in `/assets/fonts/` (IBM Plex Sans + IBM Plex Mono, both open-licensed). Swap the `@font-face` rules and the `--font-sans` / `--font-mono` variables in `styles.css` to change typefaces.
