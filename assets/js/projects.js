@@ -21,8 +21,8 @@ var portfolioData = {
         'An AI analyst for purchasing and supplier data that checks the data before it answers and shows the rows and SQL behind every number.',
       description:
         'Yupana is an AI analyst for purchasing and supplier data. It runs four checks on raw SAP style tables before it answers, and it shows the rows and SQL behind every number. A Verified badge appears only when the totals match the risk engine, and the results can be handed off to a Google Sheet with live formulas. I built it solo for ForgeHacks in December 2026.',
-      image: 'assets/images/projects/yupana-analyst-answer.webp',
-      imageAlt: 'Yupana answering which production orders are at risk: 5 orders, $11.9M, a Verified badge and a table with the reasons for each order',
+      image: 'assets/projects/yupana.png',
+      imageAlt: 'Yupana: Every number. Verified. The supply chain analyst that shows its work.',
       category: 'Supply Chain & AI',
       date: 'December 2026',
       organization: 'ForgeHacks',
@@ -49,6 +49,11 @@ var portfolioData = {
         'The Check tab in the Google Sheet read back 178 of 178 totals matching'
       ],
       gallery: [
+        {
+          src: 'assets/images/projects/yupana-analyst-answer.webp', width: 1200, height: 675,
+          alt: 'Yupana answering which production orders are at risk: 5 orders, $11.9M, a Verified badge and a table with the reasons for each order',
+          caption: 'The Analyst: 5 orders at risk, $11.9M, with the Verified badge.'
+        },
         {
           src: 'assets/images/projects/yupana-data-health.webp', width: 1191, height: 915,
           alt: 'Yupana Data health page with four checks and a note that one supplier appears twice, moving from #11 and #13 to #4 once merged',
