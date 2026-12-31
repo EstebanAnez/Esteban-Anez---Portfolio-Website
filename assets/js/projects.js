@@ -16,10 +16,10 @@ var portfolioData = {
   projects: [
     {
       id: 'yupana',
-      homeResult: 'In its sample data, it flagged 5 of 68 upcoming production orders at risk, worth $11.9M, with the reasons for each one',
+      homeResult: 'Identified 5 of 68 production orders at risk in a sample dataset, worth $11.9M, with the reasons for each.',
       title: 'Yupana: An AI Analyst for Purchasing and Supplier Data (ForgeHacks)',
       summary:
-        'An AI analyst for purchasing and supplier data that checks the data before it answers and shows the rows and SQL behind every number.',
+        'An AI analyst for purchasing and supplier data. It validates the data before answering and shows the source rows and SQL behind each result.',
       description:
         'Yupana is an AI analyst for purchasing and supplier data. It runs four checks on raw SAP style tables before it answers, and it shows the rows and SQL behind every number. A Verified badge appears only when the totals match the risk engine, and the results can be handed off to a Google Sheet with live formulas. I built it solo for ForgeHacks in December 2026.',
       image: 'assets/projects/yupana.png',
@@ -29,7 +29,7 @@ var portfolioData = {
       organization: 'ForgeHacks',
       context: 'Solo build',
       problem:
-        'An AI answer about purchasing is only as good as the data under it. When one supplier is entered twice, its spend is split and the ranking is wrong, and nobody can tell from the answer alone.',
+        'Duplicate supplier records split spend across entries and distort supplier rankings, and the error is not visible in a typical AI generated answer.',
       objective:
         'Check the data first, then answer in a way anyone can verify: the rows, the SQL and totals that match.',
       process: [
@@ -126,10 +126,10 @@ var portfolioData = {
     },
     {
       id: 'safesend',
-      homeResult: 'Working testnet app covered by 434 tests, 3rd place at the KU Blockchain Institute capstone',
+      homeResult: 'Working prototype with 434 automated tests, third place in the KU Blockchain Institute accelerator.',
       title: 'SafeSend Payee Check: Confirmation of Payee for Stablecoin Payouts',
       summary:
-        'Stops businesses from paying the wrong wallet. Payees prove they control their address with a free signature, and every payout row is checked for lookalike addresses before anything is sent.',
+        'A payment verification app that confirms who owns an account before a business sends a digital dollar payout, and flags suspicious changes for approval.',
       description:
         'Stablecoin payouts are irreversible, and finance teams paste wallet addresses from spreadsheets, invoices and emails. SafeSend brings the bank world\'s Confirmation of Payee to stablecoins. Each payee verifies their wallet once with a free EIP-712 signature, an address change needs approval from the old verified wallet, and every payout row comes back as Verified payee, Needs approval or Do not send, with the reason. It also offers an API any payout tool can call before sending, an exportable audit log and "Was this you?" alerts. It became our capstone for the KU Blockchain Institute Accelerator, where it placed third.',
       image: 'assets/projects/safesend.png',
@@ -139,7 +139,7 @@ var portfolioData = {
       organization: 'KU Blockchain Institute (KUBI) Accelerator capstone',
       context: 'Cohort capstone with Ameya; I led the build',
       problem:
-        'A fake "we changed our wallet" email or a lookalike address copied from history can send an irreversible payout to a scammer. Researchers have counted about 270 million address poisoning attacks on Ethereum and BSC.',
+        'Fraudulent account change requests and lookalike addresses can redirect a payout, and blockchain payments cannot be reversed.',
       objective:
         'Make a wallet address as trustworthy as a verified bank account before a business releases a payout.',
       process: [
@@ -467,10 +467,10 @@ var portfolioData = {
     },
     {
       id: 'crime-hotspots',
-      homeResult: '87% accuracy and 1st place at the KU AIO Analytics Competition',
+      homeResult: '87% classification accuracy and first place in the KU AIO Analytics Competition.',
       title: 'Crime Hotspot Classification and Forecasting',
       summary:
-        'A machine learning model that flags crime hotspots across a city grid from 110,000+ geocoded records. 1st place at the KU AIO Analytics Competition.',
+        'A classification model that identifies likely crime hotspots in Kansas City from more than 110,000 police call records.',
       description:
         'Using Kansas City Police Department call data, our team engineered spatial and temporal features from more than 110,000 geocoded records, aggregated them into roughly 870 one kilometer grid cells, and trained a class balanced classifier to identify likely hotspots. The model reached 87% accuracy and was evaluated with cross validation, a classification report and a confusion matrix.',
       image: 'assets/projects/crime-hotspots.png',
@@ -480,7 +480,7 @@ var portfolioData = {
       organization: 'KU AIO Analytics Competition',
       context: 'Team analytics competition',
       problem:
-        'Police resources are limited, and raw call logs do not show where risk concentrates or when.',
+        'Police resources are limited, and raw call records do not show where or when incidents concentrate.',
       objective:
         'Turn raw call records into a model that highlights where and when hotspots are likely, with honest documentation of its limits.',
       process: [
@@ -504,7 +504,7 @@ var portfolioData = {
       id: 'scout',
       title: 'Scout: AI Business Analyst Agent',
       summary:
-        'An AI business analyst that writes its own SQL over 540K retail transactions to answer revenue, expense and profit questions.',
+        'An AI analyst that converts plain English questions into SQL to report on revenue, expenses and profit for an online retailer.',
       description:
         'Scout is an AI business analyst for a fictional online gift retailer, built on the same agent architecture as EquityIQ, focused on structured financial data instead of market research. A LangGraph ReAct agent uses custom tools, expense lookups, expense aggregation, SQLite transaction queries, and profit calculation, with a FAISS backed retrieval layer for reference knowledge, all wrapped in a Streamlit chat interface with conversation history.',
       image: 'assets/projects/scout.png',
@@ -514,7 +514,7 @@ var portfolioData = {
       organization: 'Independent project',
       context: 'Personal portfolio project',
       problem:
-        'Answering routine financial questions from transaction data usually means writing ad hoc queries or spreadsheet formulas for every question.',
+        'Routine financial questions often require a new query or spreadsheet each time, which slows reporting for business teams.',
       objective:
         'Let a user ask financial questions in plain language and get computed, data backed answers from an underlying transactions database.',
       process: [
@@ -526,7 +526,7 @@ var portfolioData = {
       tools: ['Python', 'LangGraph', 'LangChain', 'SQLite', 'FAISS', 'OpenAI API', 'Streamlit'],
       skills: ['AI application development', 'SQL and data modeling', 'Financial analysis automation'],
       results: [
-        'Answers questions over 541,909 transactions, with automated tests confirming that it cannot delete or change the data'
+        'Queries 541,909 transactions with read only access, confirmed by automated tests.'
       ],
       lessons:
         'Deterministic calculation tools plus a language model beat a language model alone: let the model decide what to compute, not how to do arithmetic.',

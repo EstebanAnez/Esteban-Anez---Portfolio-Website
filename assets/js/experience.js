@@ -19,7 +19,7 @@ var experienceData = {
       start: 'November 2026',
       end: 'Present',
       description:
-        'I help the division trust and explain its numbers, from the public dashboard to the records behind it.',
+        'Improve the accuracy and clarity of housing data, from the public Power BI dashboard to the underlying records.',
       responsibilities: [
         'Traced a headline count on the public Power BI dashboard to a rolling 90 day metric and presented redesign recommendations to the division director',
         'Consolidated records in Excel into one list of unique individuals and flagged duplicate and conflicting entries for staff review'
@@ -64,7 +64,7 @@ var experienceData = {
       start: 'January 2026',
       end: 'May 2026',
       description:
-        'Analyst in a student managed investment program responsible for research and recommendations on a real public equity portfolio of approximately $572,000.',
+        'Researched and valued public companies and presented buy and sell recommendations for a student managed portfolio of approximately $572,000.',
       responsibilities: [
         'Built discounted cash flow and adjusted present value models for portfolio holdings and candidates',
         'Reconciled model drivers to Bloomberg Terminal actuals',
@@ -115,7 +115,7 @@ var experienceData = {
       location: 'Mission, Kansas',
       start: 'June 2025',
       end: 'August 2025',
-      description: 'Cleaned purchasing data on 1,000+ items from 25+ international suppliers and found $25K+ in potential savings.',
+      description: 'Analyzed purchasing data on 1,000+ items from 25+ international suppliers and identified $25K+ in potential savings.',
       responsibilities: [
         'Cleaned and categorized ERP data on 1,000+ items from 25+ international suppliers, identifying $25K+ in potential savings',
         'Compared 20 suppliers in an evaluation matrix and supported 150+ purchase orders in Microsoft Dynamics AX',
@@ -164,7 +164,7 @@ var experienceData = {
       location: 'Santa Cruz de la Sierra, Bolivia',
       start: 'December 2024',
       end: 'January 2025',
-      description: 'Compared liquidity and balance sheet ratios across 10+ banks with ten years of data, at one of Bolivia\u2019s largest banks.',
+      description: 'Benchmarked liquidity and balance sheet ratios across 10+ banks using ten years of data for one of Bolivia\u2019s largest banks.',
       responsibilities: [
         'Benchmarked liquidity and balance sheet ratios across 10+ banks using 2014 to 2024 data in Python, SQL and Excel'
       ],
