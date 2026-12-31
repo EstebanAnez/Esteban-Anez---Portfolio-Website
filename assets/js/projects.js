@@ -16,6 +16,7 @@ var portfolioData = {
   projects: [
     {
       id: 'yupana',
+      homeResult: 'In its sample data, it flagged 5 of 68 upcoming production orders at risk, worth $11.9M, with the reasons for each one',
       title: 'Yupana: An AI Analyst for Purchasing and Supplier Data (ForgeHacks)',
       summary:
         'An AI analyst for purchasing and supplier data that checks the data before it answers and shows the rows and SQL behind every number.',
@@ -79,7 +80,7 @@ var portfolioData = {
       dashboardUrl: '',
       reportUrl: '',
       tags: ['Supply Chain', 'AI', 'SQL', 'Python'],
-      featured: true
+      featured: false
     },
     {
       id: 'testigo',
@@ -121,10 +122,11 @@ var portfolioData = {
       dashboardUrl: '',
       reportUrl: '',
       tags: ['Blockchain', 'Payments', 'Mobile', 'Full Stack'],
-      featured: true
+      featured: false
     },
     {
       id: 'safesend',
+      homeResult: 'Working testnet app covered by 434 tests, 3rd place at the KU Blockchain Institute capstone',
       title: 'SafeSend Payee Check: Confirmation of Payee for Stablecoin Payouts',
       summary:
         'Stops businesses from paying the wrong wallet. Payees prove they control their address with a free signature, and every payout row is checked for lookalike addresses before anything is sent.',
@@ -159,7 +161,7 @@ var portfolioData = {
       dashboardUrl: '',
       reportUrl: '',
       tags: ['Blockchain', 'Payments', 'Risk', 'Full Stack'],
-      featured: true
+      featured: false
     },
     {
       id: 'agent-tip-jar',
@@ -196,7 +198,7 @@ var portfolioData = {
       dashboardUrl: '',
       reportUrl: '',
       tags: ['Blockchain', 'AI', 'Agents', 'Payments'],
-      featured: true
+      featured: false
     },
     {
       id: 'snippet',
@@ -236,7 +238,7 @@ var portfolioData = {
       dashboardUrl: '',
       reportUrl: '',
       tags: ['Blockchain', 'AI', 'Payments', 'Full Stack'],
-      featured: true
+      featured: false
     },
     {
       id: 'maple-research',
@@ -274,7 +276,7 @@ var portfolioData = {
       dashboardUrl: '',
       reportUrl: '',
       tags: ['Crypto', 'SQL', 'Valuation', 'Research'],
-      featured: true
+      featured: false
     },
     {
       id: 'equityiq',
@@ -426,7 +428,7 @@ var portfolioData = {
       dashboardUrl: '',
       reportUrl: '',
       tags: ['Valuation', 'Equities', 'Bloomberg', 'Finance'],
-      featured: true
+      featured: false
     },
     {
       id: 'debt-forecasting',
@@ -465,6 +467,7 @@ var portfolioData = {
     },
     {
       id: 'crime-hotspots',
+      homeResult: '87% accuracy and 1st place at the KU AIO Analytics Competition',
       title: 'Crime Hotspot Classification and Forecasting',
       summary:
         'A machine learning model that flags crime hotspots across a city grid from 110,000+ geocoded records. 1st place at the KU AIO Analytics Competition.',
@@ -523,7 +526,7 @@ var portfolioData = {
       tools: ['Python', 'LangGraph', 'LangChain', 'SQLite', 'FAISS', 'OpenAI API', 'Streamlit'],
       skills: ['AI application development', 'SQL and data modeling', 'Financial analysis automation'],
       results: [
-        'Working agent that translates natural language questions into computed answers over a transactions database'
+        'Answers questions over 541,909 transactions, with automated tests confirming that it cannot delete or change the data'
       ],
       lessons:
         'Deterministic calculation tools plus a language model beat a language model alone: let the model decide what to compute, not how to do arithmetic.',
@@ -670,7 +673,7 @@ var portfolioData = {
     return out.join('');
   }
 
-  function cardHtml(p) {
+  function cardHtml(p, home) {
     var meta = [];
     if (p.category) meta.push('<span>' + esc(p.category) + '</span>');
     if (p.date) meta.push('<span class="dot" aria-hidden="true">·</span><span>' + esc(p.date) + '</span>');
@@ -686,6 +689,7 @@ var portfolioData = {
       '<h3>' + esc(p.title) + '</h3>' +
       (p.summary ? '<p class="summary">' + esc(p.summary) + '</p>' : '') +
       (p.problem ? '<p class="problem"><strong>Problem:</strong> ' + esc(p.problem) + '</p>' : '') +
+      (home === true && p.results && p.results.length ? '<p class="problem"><strong>Result:</strong> ' + esc(p.homeResult || p.results[0]) + '</p>' : '') +
       (chips ? '<ul class="chips" aria-label="Tools used">' + chips + '</ul>' : '') +
       '<div class="project-card-footer">' +
       '<button type="button" class="btn btn-primary btn-sm view-case" data-id="' + esc(p.id) + '">View case study</button>' +
@@ -799,9 +803,12 @@ var portfolioData = {
   function renderFeatured() {
     var host = document.getElementById('featured-projects');
     if (!host) return;
-    var featured = projects.filter(function (p) { return p.featured; });
+    var order = ['yupana', 'scout', 'crime-hotspots', 'safesend']; // home page picks, in this order
+    var featured = order
+      .map(function (id) { return projects.find(function (p) { return p.id === id; }); })
+      .filter(Boolean);
     if (!featured.length) featured = projects.slice(0, 3);
-    host.innerHTML = featured.map(cardHtml).join('');
+    host.innerHTML = featured.map(function (p) { return cardHtml(p, true); }).join('');
     bindCaseButtons(host);
   }
 
@@ -864,7 +871,7 @@ var portfolioData = {
 
     function render() {
       var visible = projects.filter(matches);
-      host.innerHTML = visible.map(cardHtml).join('');
+      host.innerHTML = visible.map(function (p) { return cardHtml(p); }).join('');
       host.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
       if (emptyEl) emptyEl.hidden = visible.length > 0;
       if (statusEl) {

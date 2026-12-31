@@ -13,6 +13,51 @@
 var experienceData = {
   roles: [
     {
+      organization: 'City of Lawrence, Homeless Solutions Division',
+      title: 'Homeless Solutions Data and Performance Intern',
+      location: 'Lawrence, Kansas',
+      start: 'November 2026',
+      end: 'Present',
+      description:
+        'I help the division trust and explain its numbers, from the public dashboard to the records behind it.',
+      responsibilities: [
+        'Traced a headline count on the public Power BI dashboard to a rolling 90 day metric and presented redesign recommendations to the division director',
+        'Consolidated records in Excel into one list of unique individuals and flagged duplicate and conflicting entries for staff review'
+      ],
+      accomplishments: [],
+      tools: ['Power BI', 'Excel', 'Python'],
+      skills: ['Data quality', 'KPI definitions', 'Public sector reporting'],
+      preview: true
+    },
+    {
+      organization: 'University of Kansas School of Business',
+      title: 'Graduate Research Assistant, Generative AI and Large Language Models',
+      location: 'Lawrence, Kansas',
+      start: 'October 2026',
+      end: 'Present',
+      description:
+        'Reviewing generative AI and LLM research, assessing methods, findings and limitations to help develop research questions.',
+      responsibilities: [],
+      accomplishments: [],
+      tools: [],
+      skills: [],
+      preview: false
+    },
+    {
+      organization: 'University of Kansas School of Business',
+      title: 'Graduate Teaching Assistant, Business Statistics',
+      location: 'Lawrence, Kansas',
+      start: 'August 2026',
+      end: 'Present',
+      description:
+        'Teaching two weekly labs, explaining statistical concepts and calculations to undergraduate students.',
+      responsibilities: [],
+      accomplishments: [],
+      tools: [],
+      skills: [],
+      preview: false
+    },
+    {
       organization: 'University of Kansas, Applied Portfolio Management',
       title: 'Investment Analyst',
       location: 'Lawrence, Kansas',
@@ -36,7 +81,7 @@ var experienceData = {
     {
       organization: 'University Venture Fund Crossroads',
       title: 'Venture Capital Intern',
-      location: 'Kansas City, Kansas',
+      location: 'Kansas City, Missouri',
       start: 'August 2025',
       end: 'May 2026',
       description:
@@ -51,37 +96,49 @@ var experienceData = {
       preview: false
     },
     {
+      organization: 'Just Food of Douglas County',
+      title: 'Data Analytics and Community Engagement Intern',
+      location: 'Lawrence, Kansas',
+      start: 'August 2025',
+      end: 'December 2025',
+      description:
+        'Replaced paper tracking with a QR code and kiosk check in system and automated Power BI and Excel reports on 400+ check ins.',
+      responsibilities: [],
+      accomplishments: [],
+      tools: ['Power BI', 'Excel'],
+      skills: [],
+      preview: false
+    },
+    {
       organization: 'Seaboard Overseas and Trading Group',
       title: 'International Procurement Intern',
       location: 'Mission, Kansas',
       start: 'June 2025',
       end: 'August 2025',
-      description:
-        'Supported global procurement operations for an international agribusiness, spanning ERP systems, supplier analytics, and business intelligence.',
+      description: 'Cleaned purchasing data on 1,000+ items from 25+ international suppliers and found $25K+ in potential savings.',
       responsibilities: [
-        'Managed global procurement by processing high volumes of vouchers and material requests in Microsoft Dynamics AX and IPS, ensuring compliance and coordinating fulfillment across vendors in Africa, South America, and Europe',
-        'Led a supplier consolidation initiative by analyzing purchasing data, costs, and dependencies to streamline the vendor base, enhance sourcing efficiency, and implement an evaluation framework that improved decision making and supplier performance',
-        'Collaborated with Treasury and Business Intelligence to drive ERP transition insights and build Power BI dashboards and Excel models that optimized procurement KPIs, identified inefficiencies, and shaped strategic decisions'
+        'Cleaned and categorized ERP data on 1,000+ items from 25+ international suppliers, identifying $25K+ in potential savings',
+        'Compared 20 suppliers in an evaluation matrix and supported 150+ purchase orders in Microsoft Dynamics AX',
+        'Designed Power BI dashboards on direct and indirect spend, working with Treasury and Business Intelligence teams'
       ],
       accomplishments: [],
-      tools: ['Microsoft Dynamics AX', 'IPS', 'SAP', 'Power BI', 'Excel'],
+      tools: ['Microsoft Dynamics AX', 'Power BI', 'Excel'],
       skills: ['Procurement', 'Supplier analytics', 'ERP systems', 'KPI reporting'],
       preview: true
     },
     {
       organization: 'CASACOR Bolivia',
-      title: 'Business Analytics & Strategy Intern',
+      title: 'Business Analytics Intern',
       location: 'Remote',
       start: 'April 2025',
       end: 'June 2025',
-      description:
-        'Delivered competitive intelligence and growth strategy work for a leading architecture and design exhibition brand.',
+      description: 'Analytics support for an architecture and design exhibition brand.',
       responsibilities: [
-        'Developed a competitive intelligence study across 3 Latin American markets to benchmark positioning, identify regional whitespace, and deliver insights that shaped the go to market and audience segmentation strategy for Bolivia',
-        'Designed a University Ambassadors Program using demographic modeling, institutional targeting, and KPI forecasting, presenting to senior leadership with a projected 15 to 20% lift in engagement among 18 to 25 year olds and potential for national rollout'
+        'Helped build data pipelines for three Latin American markets in SQL and Python and prepared KPI forecasts for senior leadership',
+        'Reported marketing results in Tableau and Power BI'
       ],
       accomplishments: [],
-      tools: ['Excel', 'KPI forecasting', 'Market research'],
+      tools: ['SQL', 'Python', 'Tableau', 'Power BI'],
       skills: ['Competitive intelligence', 'Business strategy', 'Executive presentation'],
       preview: false
     },
@@ -107,14 +164,12 @@ var experienceData = {
       location: 'Santa Cruz de la Sierra, Bolivia',
       start: 'December 2024',
       end: 'January 2025',
-      description:
-        'Internship in the financial risk function of one of Bolivia\u2019s largest banks, working on liquidity analysis and risk dashboards.',
+      description: 'Compared liquidity and balance sheet ratios across 10+ banks with ten years of data, at one of Bolivia\u2019s largest banks.',
       responsibilities: [
-        'Executed an autonomous liquidity analysis that improved visibility into funding flows by 40%, revealed structural vulnerabilities, and informed executive decisions that strengthened financial resilience in volatile markets',
-        'Partnered with the Business Intelligence team to build dashboards in Tableau and Power BI and analyze credit, market, and operational risks, enabling proactive mitigation strategies and data driven adjustments to the bank\u2019s enterprise risk frameworks'
+        'Benchmarked liquidity and balance sheet ratios across 10+ banks using 2014 to 2024 data in Python, SQL and Excel'
       ],
       accomplishments: [],
-      tools: ['Tableau', 'Power BI', 'Excel'],
+      tools: ['Python', 'SQL', 'Excel'],
       skills: ['Financial risk analysis', 'Liquidity analysis', 'Dashboard development'],
       preview: true
     },
