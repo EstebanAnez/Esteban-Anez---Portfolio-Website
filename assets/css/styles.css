@@ -1426,3 +1426,18 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Let form columns shrink on narrow phones */
 .grid > *, .form-grid > * { min-width: 0; }
+
+/* ---------- Home page refresh, December 2026 ---------- */
+.hero-photo { display: flex; justify-content: center; }
+.hero-photo img { width: min(100%, 340px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line-strong); }
+.recognition .medals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.more-work { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+.more-work li { border-top: 1px solid var(--line); margin: 0; }
+.more-work a { display: block; padding: 0.95rem 0; text-decoration: none; color: var(--text); }
+.more-work strong { display: block; font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600; }
+.more-work span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 0.15rem; }
+.more-work a:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.about-short { max-width: 46rem; }
+@media (max-width: 1000px) { .recognition .medals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .more-work { grid-template-columns: 1fr; } .hero-photo { justify-content: flex-start; order: -1; } .hero-photo img { width: 132px; } }
+@media (max-width: 480px) { .recognition .medals { grid-template-columns: 1fr; } }
