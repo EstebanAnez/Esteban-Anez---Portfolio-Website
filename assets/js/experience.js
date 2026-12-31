@@ -182,8 +182,8 @@ var experienceData = {
       description:
         'Customer data analysis and content strategy for a real estate firm.',
       responsibilities: [
-        'Conducted in depth quantitative customer data analysis using Excel to identify key markets and prospective clients, fueling targeted marketing campaigns that drove a 44% surge in customer engagement and a 26% increase in house sales',
-        'Crafted 15+ articles and visual reports, edited videos, and created social media content for Instagram and Facebook, boosting engagement and driving sales growth'
+        'Analyzed customer data in Excel to identify key markets and prospective clients for targeted marketing campaigns',
+        'Wrote 15+ articles and visual reports and created video and social media content'
       ],
       accomplishments: [],
       tools: ['Excel'],
@@ -199,8 +199,8 @@ var experienceData = {
       description:
         'First professional experience, combining client facing sales work with process automation.',
       responsibilities: [
-        'Hosted personalized property tours and open houses, matching families with homes based on their needs and local market trends',
-        'Implemented an automated inquiry system, cutting manual responses by 55% and boosting efficiency and customer engagement'
+        'Hosted property tours and open houses, matching families with homes based on their needs',
+        'Set up an automated inquiry system that reduced manual responses to customers'
       ],
       accomplishments: [],
       tools: ['Excel'],
